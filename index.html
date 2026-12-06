@@ -7,6 +7,16 @@
 <meta name="description" content="Sky Bird: 7 prompts a day. Name the rarest answer you can. Rarer answers fly higher. Typos are fine — we know what you meant.">
 <meta property="og:title" content="Sky Bird">
 <meta property="og:description" content="Name the rarest answer. Fly the highest. A new flight every day.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#4fb3ff">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Sky Bird">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script>
@@ -18,6 +28,9 @@
 const AD_CLIENT = '';
 const BANNER_SLOT = '';
 const SOCIAL = { network: 'Instagram', handle: '', url: '' };
+/* SITE_URL: the public address once hosted, e.g. 'https://skybird.example/'. Used in shared links
+   and for og:image. Empty = whatever address the page is opened from. */
+const SITE_URL = '';
 window.adsbygoogle = window.adsbygoogle || [];
 if (AD_CLIENT) {
   const s = document.createElement('script');
@@ -116,6 +129,9 @@ if (AD_CLIENT) adConfig({ preloadAdBreaks: 'on', sound: 'off' });
   .emojis { font-size:28px; letter-spacing:3px; margin:6px 0; word-break:break-all; }
   .countdown { text-align:center; color:var(--muted); font-weight:500; }
   .social { background:linear-gradient(135deg,#fff,#eef6ff); }
+  .chal { text-align:center; background:linear-gradient(135deg,#fff,#eafff2); outline:3px solid var(--green); }
+  .vs { margin-top:10px; padding:10px 12px; border-radius:14px; background:#eafff2; font-weight:600; font-size:17px; }
+  .vs.lost { background:#fff1e6; }
   /* archive / packs */
   .list button { display:flex; width:100%; justify-content:space-between; align-items:center; background:var(--soft); border-radius:14px; padding:12px 14px; margin-top:8px; font-size:16px; font-weight:600; text-align:left; }
   .list button small { font-weight:500; color:var(--muted); }
@@ -137,6 +153,12 @@ if (AD_CLIENT) adConfig({ preloadAdBreaks: 'on', sound: 'off' });
 <!-- HOME -->
 <div id="home" class="screen">
   <div style="display:flex;justify-content:flex-end"><button class="iconbtn muteBtn" title="Sound">🔊</button></div>
+  <div class="card chal hidden" id="chalCard">
+    <div style="font-size:40px">🏁</div>
+    <h2 style="margin:4px 0 6px">You've been challenged!</h2>
+    <div id="chalText" style="font-size:18px"></div>
+    <button class="big green" id="chalBtn" style="margin-top:14px">▲ Take the challenge</button>
+  </div>
   <div class="card">
     <div class="logo">🐦</div>
     <h1>Sky <span>Bird</span></h1>
@@ -205,6 +227,7 @@ if (AD_CLIENT) adConfig({ preloadAdBreaks: 'on', sound: 'off' });
     <div class="reshead"><span>🐦 Sky Bird</span><span id="resMode"></span></div>
     <div class="score" id="resScore"></div>
     <div class="zoneName" id="resZone"></div>
+    <div class="vs hidden" id="vsBox"></div>
     <div id="distBox">
       <div class="sect">How you compare</div>
       <div id="distSvg"></div>
@@ -218,6 +241,7 @@ if (AD_CLIENT) adConfig({ preloadAdBreaks: 'on', sound: 'off' });
     <div class="sect">Altitude guide</div>
     <div class="guide" id="guide"></div>
     <div class="stack" style="margin-top:16px">
+      <button class="big green" id="textBtn">💬 Text a friend · challenge them</button>
       <div class="row"><button class="big" id="copyBtn">📋 Copy result</button><button class="big ghost" id="shareBtn" style="flex:.6">Share…</button></div>
       <button class="big blue" id="keepBtn">∞ Keep flying</button>
       <div class="row"><button class="big ghost" id="resArchive">🗓️ Archive</button><button class="big ghost" id="resPacks">🎒 Packs</button><button class="big ghost" id="resHome">🏠</button></div>
@@ -311,6 +335,42 @@ const PACKS = [
   { id: 'brain', icon: '🧠', name: 'Science & History', cats: ['Name a chemical element', 'Name a planet or dwarf planet', 'Name a dinosaur', 'Name a Greek god or goddess', 'Name a US president', 'Name a part of the body', 'Name a gemstone', 'Name a Shakespeare play'] },
   { id: 'fun', icon: '🎲', name: 'Fun & Games', cats: ['Name a board game', 'Name a sport played with a ball', 'Name a musical instrument', 'Name a color', 'Name a zodiac sign', 'Name a car brand', 'Name a word from the NATO phonetic alphabet'] }
 ].map(p => ({ ...p, idx: p.cats.map(catIdx).filter(i => i >= 0) }));
+
+// ---------- challenge links (no login: everything lives in the URL) ----------
+// ?f=36&s=1700           daily/archive flight #36, friend scored 1700
+// ?p=food&q=3.8.12&s=900 a pack run with exactly these prompts
+// ?m=e&s=2400            endless
+let challenge = (() => {
+  const u = new URLSearchParams(location.search), s = Number(u.get('s'));
+  if (!u.has('s') || !(s >= 0) || s > 100000) return null;
+  let c = null;
+  if (u.get('f')) { const d = parseInt(u.get('f'), 10); if (d >= 1 && d <= dayNum()) c = { mode: 'day', day: d }; }
+  else if (u.get('p')) {
+    const pack = PACKS.find(p => p.id === u.get('p')), q = (u.get('q') || '').split('.').map(Number).filter(i => Number.isInteger(i) && CATS[i]).slice(0, N);
+    if (pack && q.length) c = { mode: 'pack', pack, q };
+  } else if (u.get('m') === 'e') c = { mode: 'endless' };
+  if (!c) return null;
+  c.score = Math.round(s);
+  try { history.replaceState(null, '', location.pathname); } catch (e) {}
+  return c;
+})();
+function siteUrl() { return SITE_URL || (location.origin + location.pathname.replace(/index\.html$/, '')); }
+function challengeLink(rec) {
+  const base = siteUrl(), s = Math.round(rec.score);
+  if (rec.mode === 'pack') return `${base}?p=${rec.pack}&q=${rec.cats.join('.')}&s=${s}`;
+  if (rec.mode === 'endless') return `${base}?m=e&s=${s}`;
+  return `${base}?f=${rec.day}&s=${s}`;
+}
+function startChallenge() {
+  const c = challenge; if (!c) return;
+  if (c.mode === 'day') {
+    const rec = getDays()[c.day];
+    if (rec) { rec.vs = c.score; return showResults(rec); }
+    return begin({ mode: c.day === dayNum() ? 'daily' : 'archive', day: c.day, queue: dailyCats(c.day), n: N, vs: c.score });
+  }
+  if (c.mode === 'pack') return begin({ mode: 'pack', pack: c.pack, queue: c.q, n: c.q.length, vs: c.score });
+  begin({ mode: 'endless', queue: shuffle([...CATS.keys()], Math.random), n: Infinity, feathers: 3, vs: c.score });
+}
 
 function dayNum(d = new Date()) { const a = new Date(d.getFullYear(), d.getMonth(), d.getDate()); return Math.round((a - LAUNCH) / 864e5) + 1; }
 function dateOf(n) { const d = new Date(LAUNCH); d.setDate(d.getDate() + n - 1); return d; }
@@ -547,6 +607,7 @@ $('contEnd').onclick = () => { $('contModal').classList.add('hidden'); G.continu
 function finish() {
   G.phase = 'over';
   const rec = { mode: G.mode, day: G.day, pack: G.pack ? G.pack.id : null, score: G.score, cats: G.results.map(r => r.ci), results: G.results.map(r => ({ p: r.p, e: r.e, name: r.name, t: r.tier.e, n: r.tier.n })) };
+  if (G.vs !== undefined) { rec.vs = G.vs; challenge = null; }
   const st = store.get('stats', { played: 0, streak: 0, maxStreak: 0, lastDay: 0, best: 0, bestEndless: 0 });
   if (G.mode === 'daily' || G.mode === 'archive') {
     const days = getDays(); days[G.day] = rec; store.set('days', days);
@@ -558,7 +619,7 @@ function finish() {
 }
 
 // ---------- results ----------
-function distSvg(sims, score) {
+function distSvg(sims, score, vs) {
   const W = 340, H = 120, B = 40, max = MAXPTS, bins = new Array(B).fill(0);
   for (const s of sims) bins[Math.min(B - 1, Math.floor(s / max * B))]++;
   const sm = bins.map((v, i) => (bins[i - 1] || 0) * 0.25 + v * 0.5 + (bins[i + 1] || 0) * 0.25);
@@ -566,7 +627,9 @@ function distSvg(sims, score) {
   let d = `M ${x(0)} ${H - 22}`; sm.forEach((v, i) => { d += ` L ${x(i).toFixed(1)} ${y(v).toFixed(1)}`; }); d += ` L ${x(B - 1)} ${H - 22} Z`;
   const yx = 10 + Math.min(1, score / max) * (W - 20);
   const ticks = [0, 1000, 2000, 3000].map(t => `<text x="${10 + t / max * (W - 20)}" y="${H - 6}" font-size="10" fill="#5b7290" text-anchor="middle">${t}</text>`).join('');
-  return `<svg viewBox="0 0 ${W} ${H}" width="100%"><path d="${d}" fill="#cfe3f7" stroke="#2f8cff" stroke-width="2"/><line x1="10" x2="${W - 10}" y1="${H - 22}" y2="${H - 22}" stroke="#dcebfa"/>${ticks}<line x1="${yx}" x2="${yx}" y1="14" y2="${H - 22}" stroke="#ff7a3d" stroke-width="2.5"/><circle cx="${yx}" cy="14" r="4" fill="#ff7a3d"/><text x="${Math.min(W - 18, Math.max(18, yx))}" y="10" font-size="11" font-weight="700" fill="#ff7a3d" text-anchor="middle">YOU</text></svg>`;
+  const fx = vs === undefined ? null : 10 + Math.min(1, vs / max) * (W - 20);
+  const friend = fx === null ? '' : `<line x1="${fx}" x2="${fx}" y1="30" y2="${H - 22}" stroke="#25b86a" stroke-width="2.5" stroke-dasharray="5 3"/><text x="${Math.min(W - 26, Math.max(26, fx))}" y="26" font-size="11" font-weight="700" fill="#17824a" text-anchor="middle">FRIEND</text>`;
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%"><path d="${d}" fill="#cfe3f7" stroke="#2f8cff" stroke-width="2"/><line x1="10" x2="${W - 10}" y1="${H - 22}" y2="${H - 22}" stroke="#dcebfa"/>${ticks}${friend}<line x1="${yx}" x2="${yx}" y1="14" y2="${H - 22}" stroke="#ff7a3d" stroke-width="2.5"/><circle cx="${yx}" cy="14" r="4" fill="#ff7a3d"/><text x="${Math.min(W - 18, Math.max(18, yx))}" y="10" font-size="11" font-weight="700" fill="#ff7a3d" text-anchor="middle">YOU</text></svg>`;
 }
 function logSvg(results) {
   const rs = results.slice(-14), W = 340, H = 170, G0 = H - 18;
@@ -585,11 +648,12 @@ function recLabel(rec) {
 }
 function shareText(rec) {
   const emo = rec.results.map(r => r.t).join('');
-  const url = location.origin + location.pathname.replace(/index\.html$/, '');
+  const url = challengeLink(rec);
   const head = rec.mode === 'endless' ? 'Sky Bird ∞' : rec.mode === 'pack' ? `Sky Bird ${recLabel(rec)}` : `Sky Bird #${rec.day}`;
   const body = rec.mode === 'endless' ? `${fmt(rec.score)} ft · ${rec.results.length} prompts` : `${fmt(rec.score)} ft · ${zoneOf(rec.score)}`;
   const e = [...emo].length > 21 ? [...emo].slice(0, 20).join('') + '…' : emo;
-  return `${head} 🐦\n${body}\n${e}\n${url}`;
+  const vs = rec.vs === undefined ? '' : rec.score > rec.vs ? `Beat your ${fmt(rec.vs)} ft 😎\n` : rec.score === rec.vs ? `Tied your ${fmt(rec.vs)} ft 🤝\n` : '';
+  return `${head} 🐦\n${body}\n${e}\n${vs}Can you fly higher? ${url}`;
 }
 let lastRec = null, cdTimer = 0;
 function showResults(rec) {
@@ -598,11 +662,20 @@ function showResults(rec) {
   $('resScore').innerHTML = fmt(rec.score) + (rec.mode === 'endless' ? ' <small>ft</small>' : ` <small>/ ${fmt(MAXPTS)} ft</small>`);
   const band = bandOf(rec.score);
   $('resZone').textContent = `${band[1]} ${band[2]} · ${band[3]}`;
+  const vb = $('vsBox');
+  vb.classList.toggle('hidden', rec.vs === undefined);
+  if (rec.vs !== undefined) {
+    const diff = rec.score - rec.vs;
+    vb.className = 'vs' + (diff < 0 ? ' lost' : '');
+    vb.textContent = diff > 0 ? `🏆 You beat your friend's ${fmt(rec.vs)} ft by ${fmt(diff)} ft! Text them the news.`
+      : diff === 0 ? `🤝 Dead heat with your friend at ${fmt(rec.vs)} ft.`
+      : `🆚 Your friend flew ${fmt(rec.vs)} ft, ${fmt(-diff)} ft higher. Challenge someone else, or try Endless.`;
+  }
   const fixed = rec.mode !== 'endless' && rec.cats && rec.cats.length;
   $('distBox').classList.toggle('hidden', !fixed);
   if (fixed) {
     const sims = simulate(rec.cats), pct = Math.round(sims.filter(s => s < rec.score).length / sims.length * 100);
-    $('distSvg').innerHTML = distSvg(sims, rec.score);
+    $('distSvg').innerHTML = distSvg(sims, rec.score, rec.vs);
     $('resPct').textContent = `Better than ~${pct}% of players on ${rec.mode === 'pack' ? 'this pack' : 'Daily #' + rec.day}`;
   }
   $('logSvg').innerHTML = logSvg(rec.results);
@@ -650,6 +723,12 @@ function showHome() {
   show('home'); clearInterval(cdTimer);
   const day = dayNum(), rec = getDays()[day];
   const st = store.get('stats', { played: 0, streak: 0, maxStreak: 0, best: 0, bestEndless: 0, lastDay: 0 });
+  $('chalCard').classList.toggle('hidden', !challenge);
+  if (challenge) {
+    const c = challenge, where = c.mode === 'day' ? (c.day === day ? "today's flight" : `Flight #${c.day}`) : c.mode === 'pack' ? `the ${c.pack.icon} ${c.pack.name} pack` : 'Endless ∞';
+    $('chalText').innerHTML = `A friend flew <b>${fmt(c.score)} ft</b> on ${where}.<br>${c.mode === 'endless' ? 'Can you climb higher?' : 'Same prompts. Can you fly higher?'}`;
+    $('chalBtn').textContent = c.mode === 'day' && getDays()[c.day] ? '📊 Compare your flight' : '▲ Take the challenge';
+  }
   $('doneBox').classList.toggle('hidden', !rec);
   if (rec) $('doneBox').innerHTML = `Today you flew <b>${fmt(rec.score)} ft</b> ${rec.results.map(r => r.t).join('')}`;
   $('dailyBtn').textContent = rec ? `📊 See today's results` : `☀️ Today's flight · #${day}`;
@@ -672,6 +751,9 @@ async function copyText(text) {
   catch (e) { toast('Could not copy'); }
 }
 $('copyBtn').onclick = () => copyText(shareText(lastRec));
+function smsHref(text) { const apple = /iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent); return 'sms:' + (apple ? '&' : '?') + 'body=' + encodeURIComponent(text); }
+$('textBtn').onclick = () => { location.href = smsHref(shareText(lastRec)); };
+$('chalBtn').onclick = startChallenge;
 $('shareBtn').onclick = async () => {
   const text = shareText(lastRec);
   if (navigator.share) { try { await navigator.share({ text }); } catch (e) {} }

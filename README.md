@@ -37,6 +37,15 @@ Add a line to `data.js`: `{ p: 'Name a …', e: '🙂', a: 'answer/alias 12|othe
 
 The comparison curve uses simulated players: answers are picked by popularity and players vary in skill. It needs real answer data to become a true percentile, and the page says so.
 
+## Sharing and challenges (no login)
+Everything lives in the link, so there are no accounts and no server.
+- **💬 Text a friend** opens Messages with the result and a challenge link filled in.
+- A link like `?f=36&s=1600` opens a "You've been challenged!" card. Your friend plays the same 7 prompts and then sees who won, with their score and yours on the curve. Pack links (`?p=food&q=…`) carry the exact prompts and skip the ad unlock, so a friend can always play. Endless links carry only the score.
+- `og.png` gives links a picture preview in iMessage. `manifest.webmanifest` and the icons let people add Sky Bird to their home screen like an app.
+- To redraw the preview image or icons, run the Chrome commands on `tools/og.html` and `tools/icon.html` (see git history).
+
+**When you deploy:** set `SITE_URL` in `index.html` to your public https address, and change the `og:image` meta tag to the full URL (`https://yoursite/og.png`). iMessage only shows the preview for a full https link.
+
 ## Ads (making money)
 - **Sticky bottom banner** on every screen. This is the main earner.
 - **Rewarded ads:** +1 feather in Endless, and unlocking a themed pack for the day.
