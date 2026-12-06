@@ -1,6 +1,6 @@
 # Sky Bird
 
-An original browser game in one file. You're a bird: eat bugs and berries, gobble smaller birds, flee bigger ones, and dodge storm clouds. Become the top bird in the sky.
+A daily rare-answer game for the browser. You get 7 prompts ("Name a fruit", "Name a dog breed"…), with 25 seconds each. Rare answers score more and make your bird fly higher. Share your emoji result.
 
 ## Play locally
 ```bash
@@ -8,30 +8,32 @@ cd ~/sky-bird && python3 -m http.server 8765
 ```
 Then open http://localhost:8765.
 
-## Features
-- Mouse, touch (with a boost button) and keyboard (WASD/arrows + Space).
-- 26 AI birds that hunt, flee and avoid storms.
-- Bird names are colored: green = you can eat it, red = run.
-- Power-ups: 🛡️ Shield, 🧲 Magnet, ⚡ Turbo. Combo multiplier for chained eats.
-- Storm clouds shrink you, a day/night sky cycle, a crown for the top bird, a leaderboard and a minimap.
-- Best score and name are saved on the device. A share button for word of mouth.
-- Sound with a mute toggle. Pauses when the tab is hidden.
+## Files
+- `index.html`: the game (daily, endless, results, sharing, ads).
+- `match.js`: the answer matcher. It forgives case, accents, punctuation, "the/a/an", plurals, typos, swapped letters and doubled letters. A clear typo is fixed automatically ("brocolli" becomes Broccoli). A close or partial answer gets "Did you mean…?" buttons ("golden" offers Golden Retriever).
+- `data.js`: 32 categories and about 2,000 answers. Each answer has an estimated popularity, which sets its tier.
+- `arcade.html`: a bonus arcade game.
+- `test/match.test.js`: matcher tests. Run them with `node test/match.test.js`.
+
+## Scoring
+| Tier | Popularity | Points |
+|---|---|---|
+| 🐤 Common | 8% or more | 50 |
+| 🐦 Solid | 2–8% | 150 |
+| 🦜 Rare | 0.4–2% | 300 |
+| 🦅 Legendary | under 0.4% | 500 |
+
+You also get a speed bonus of up to +50, and a timeout scores ☁️ 0. As your score climbs, the sky darkens through these zones: Treetops, Low Clouds, Cloud Nine, Jet Stream, Edge of Space, Orbit, The Moon.
+
+## Adding a category
+Add a line to `data.js`: `{ p: 'Name a …', e: '🙂', a: 'answer/alias 12|other 3|rare' }`. The number is the rough % of people who'd give that answer; leave it off for very rare answers. Then run the tests.
 
 ## Ads (making money)
-Three ad placements are already wired in `index.html`:
-1. **Rewarded:** "Watch an ad to revive" on the game-over screen (once per run). This earns the most.
-2. **Interstitial:** between rounds, every 2nd "Play again".
-3. **Banner:** on the menu and game-over screens only, never during play.
+- **Rewarded:** "Watch an ad for +1 feather" when you run out in Endless.
+- **Interstitial:** before every 2nd Endless run after the first.
+- **Banners:** on the home and results screens only.
 
-To switch them on:
-1. Host the game on your own domain (see Deploy).
-2. Apply for Google AdSense, then sign up for **H5 Games Ads** (Google's Ad Placement API for web games).
-3. In `index.html`, set `AD_CLIENT = 'ca-pub-…'`, and `BANNER_SLOT` to a display ad unit id.
-4. Put an `ads.txt` file at the site root: copy `ads.txt.example` and fill in your publisher id.
-
-While `AD_CLIENT` is empty, a fake 3-second "ad" stands in so you can test revive.
-
-**Faster path to revenue:** submit the game to portals like CrazyGames, Poki or GameDistribution. They bring the players and run the ads for a revenue share. Each one has its own SDK, which you'd swap into the `Ads` object in `index.html`.
+To switch them on, host on your own domain, get approved for AdSense and H5 Games Ads, then set `AD_CLIENT` and `BANNER_SLOT` at the top of `index.html` (and in `arcade.html`). Put `ads.txt` (from `ads.txt.example`) at the site root. While `AD_CLIENT` is empty, a fake 3-second ad lets you test the flow.
 
 ## Deploy
-It's a static site, so any static host works: Netlify Drop (drag the folder), Cloudflare Pages, GitHub Pages or Vercel. Point a custom domain at it before you apply for AdSense.
+It's a static site: Netlify Drop, Cloudflare Pages, GitHub Pages or Vercel all work.
