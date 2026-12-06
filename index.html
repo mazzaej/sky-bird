@@ -4,18 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Sky Bird — the daily rare-answer game</title>
-<meta name="description" content="Sky Bird: 7 prompts a day. Name the rarest answer you can. Rare answers fly higher. Typos are fine — we know what you meant.">
+<meta name="description" content="Sky Bird: 7 prompts a day. Name the rarest answer you can. Rarer answers fly higher. Typos are fine — we know what you meant.">
 <meta property="og:title" content="Sky Bird">
 <meta property="og:description" content="Name the rarest answer. Fly the highest. A new flight every day.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script>
-/* ================= ADS CONFIG =================
+/* ================= CONFIG =================
    AD_CLIENT: your AdSense publisher id ('ca-pub-…') once approved for H5 Games Ads.
-   BANNER_SLOT: a display ad unit id for the home / results banner.
-   Empty = dev mode: a fake 3-second ad stands in for the rewarded ad. */
+   BANNER_SLOT: display ad unit id for the sticky bottom banner.
+   SOCIAL: your own social account; the "Follow" card stays hidden while url is empty.
+   Empty AD_CLIENT = dev mode: a fake 3-second ad stands in for rewarded ads. */
 const AD_CLIENT = '';
 const BANNER_SLOT = '';
+const SOCIAL = { network: 'Instagram', handle: '', url: '' };
 window.adsbygoogle = window.adsbygoogle || [];
 if (AD_CLIENT) {
   const s = document.createElement('script');
@@ -31,82 +33,102 @@ if (AD_CLIENT) adConfig({ preloadAdBreaks: 'on', sound: 'off' });
 <script src="match.js"></script>
 <script src="data.js"></script>
 <style>
-  :root { --ink:#16324f; --muted:#5b7290; --accent:#ff7a3d; --accent-d:#c94f1c; --blue:#2f8cff; --blue-d:#1d5fb3; --card:rgba(255,255,255,.95); --line:#dcebfa; --soft:#eef6ff; }
+  :root { --ink:#16324f; --muted:#5b7290; --accent:#ff7a3d; --accent-d:#c94f1c; --blue:#2f8cff; --blue-d:#1d5fb3; --green:#25b86a; --green-d:#17824a; --card:rgba(255,255,255,.95); --line:#dcebfa; --soft:#eef6ff; }
   * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
   html,body { margin:0; min-height:100%; }
-  body { font-family:'Fredoka',system-ui,sans-serif; color:var(--ink); background:#7cc6ff; transition:background 1.2s; display:flex; flex-direction:column; align-items:center; padding:16px 16px 24px; min-height:100vh; }
+  body { font-family:'Fredoka',system-ui,sans-serif; color:var(--ink); background:#7cc6ff; display:flex; flex-direction:column; align-items:center; padding:14px 16px 96px; min-height:100vh; }
   #sky { position:fixed; inset:0; z-index:-1; pointer-events:none; }
-  .screen { width:min(520px,100%); display:flex; flex-direction:column; gap:14px; }
+  .screen { width:min(520px,100%); display:flex; flex-direction:column; gap:12px; }
   .hidden { display:none !important; }
-  .card { background:var(--card); border-radius:22px; padding:22px; box-shadow:0 18px 50px rgba(0,30,80,.22); }
-  h1 { margin:0; font-size:54px; line-height:1; text-align:center; color:var(--accent); text-shadow:0 4px 0 var(--accent-d); letter-spacing:-1px; }
+  .card { background:var(--card); border-radius:22px; padding:20px; box-shadow:0 18px 50px rgba(0,30,80,.22); }
+  h1 { margin:0; font-size:56px; line-height:1; text-align:center; color:var(--accent); text-shadow:0 4px 0 var(--accent-d); letter-spacing:-1px; }
   h1 span { color:var(--blue); text-shadow:0 4px 0 var(--blue-d); }
-  .logo { font-size:52px; text-align:center; animation:bob 2.4s ease-in-out infinite; }
+  h2 { margin:0 0 10px; font-size:22px; }
+  .logo { font-size:54px; text-align:center; animation:bob 2.4s ease-in-out infinite; }
   @keyframes bob { 50% { transform:translateY(-8px) rotate(-6deg); } }
-  .tag { text-align:center; margin:8px 0 18px; font-weight:500; color:var(--muted); }
-  button { font:inherit; cursor:pointer; border:0; }
-  .big { width:100%; padding:14px; font-size:22px; font-weight:700; color:#fff; border-radius:16px; background:var(--accent); box-shadow:0 5px 0 var(--accent-d); transition:transform .08s; }
+  .tag { text-align:center; margin:8px 0 16px; font-weight:500; color:var(--muted); }
+  button { font:inherit; cursor:pointer; border:0; color:inherit; }
+  .big { width:100%; padding:14px; font-size:21px; font-weight:700; color:#fff; border-radius:16px; background:var(--accent); box-shadow:0 5px 0 var(--accent-d); transition:transform .08s; }
   .big:active { transform:translateY(3px); box-shadow:0 2px 0 var(--accent-d); }
   .big.blue { background:var(--blue); box-shadow:0 5px 0 var(--blue-d); }
-  .big.green { background:#25b86a; box-shadow:0 5px 0 #17824a; }
+  .big.green { background:var(--green); box-shadow:0 5px 0 var(--green-d); }
   .big.ghost { background:var(--soft); color:var(--ink); box-shadow:0 5px 0 var(--line); }
-  .big + .big { margin-top:12px; }
-  .row { display:flex; gap:10px; } .row .big { margin-top:0; font-size:18px; }
-  .link { display:block; text-align:center; margin-top:14px; color:var(--blue-d); font-weight:600; text-decoration:none; }
+  .stack > * + * { margin-top:12px; }
+  .row { display:flex; gap:10px; } .row > * { flex:1; } .row .big { font-size:17px; padding:12px 8px; }
   .how { margin-top:16px; background:var(--soft); border-radius:14px; padding:12px 14px; font-size:15px; line-height:1.55; }
   .tiers { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin-top:8px; text-align:center; font-size:13px; }
   .tiers div { background:#fff; border-radius:10px; padding:6px 2px; } .tiers b { display:block; font-size:20px; }
   .stats { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-top:14px; text-align:center; }
-  .stats div { background:var(--soft); border-radius:12px; padding:8px 4px; } .stats b { display:block; font-size:22px; } .stats small { color:var(--muted); font-size:12px; }
-  .done { text-align:center; background:var(--soft); border-radius:14px; padding:10px; margin-bottom:12px; }
-  /* play */
-  .topbar { display:flex; align-items:center; justify-content:space-between; color:#fff; font-weight:700; font-size:18px; text-shadow:0 2px 0 rgba(0,20,50,.3); }
-  .dots { display:flex; gap:5px; } .dot { width:26px; height:26px; border-radius:9px; background:rgba(255,255,255,.3); display:flex; align-items:center; justify-content:center; font-size:15px; }
-  .dot.cur { background:rgba(255,255,255,.85); }
-  .track { position:relative; height:34px; background:rgba(255,255,255,.22); border-radius:17px; overflow:hidden; }
-  .track .fill { position:absolute; inset:0 auto 0 0; background:linear-gradient(90deg,rgba(255,255,255,.3),rgba(255,255,255,.65)); transition:width .8s cubic-bezier(.2,.9,.3,1.2); }
-  .track .bird { position:absolute; top:3px; font-size:22px; transition:left .8s cubic-bezier(.2,.9,.3,1.2); transform:translateX(-50%) scaleX(-1); }
-  .track .zone { position:absolute; right:12px; top:7px; font-size:14px; font-weight:600; color:#fff; text-shadow:0 1px 0 rgba(0,0,0,.3); }
+  .stats div { background:var(--soft); border-radius:12px; padding:8px 4px; } .stats b { display:block; font-size:21px; } .stats small { color:var(--muted); font-size:12px; }
+  .done { text-align:center; background:var(--soft); border-radius:14px; padding:10px; }
+  .iconbtn { width:40px; height:40px; border-radius:12px; background:rgba(255,255,255,.8); font-size:19px; flex:none; }
+  /* play HUD */
+  .hud { display:flex; align-items:stretch; gap:8px; }
+  .pill { background:rgba(255,255,255,.88); border-radius:14px; padding:6px 12px; min-width:92px; }
+  .pill small { display:block; font-size:11px; font-weight:600; letter-spacing:1.5px; color:var(--muted); text-transform:uppercase; }
+  .pill b { font-size:22px; }
+  .prog { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; color:#fff; font-size:13px; font-weight:600; text-shadow:0 1px 0 rgba(0,0,0,.25); }
+  .squares { display:flex; gap:4px; } .sq { width:18px; height:18px; border-radius:6px; background:rgba(255,255,255,.35); font-size:11px; display:flex; align-items:center; justify-content:center; }
+  .sq.cur { background:#fff; box-shadow:0 0 0 2px var(--accent); }
+  .sq.t-Common { background:#fff3b0; } .sq.t-Solid { background:#bfe0ff; } .sq.t-Rare { background:#b7f0c8; } .sq.t-Legendary { background:#ffc9a8; } .sq.t-Missed { background:#d6dbe3; }
   .prompt { text-align:center; }
-  .pemoji { font-size:46px; } .ptext { font-size:28px; font-weight:700; line-height:1.15; margin:4px 0 14px; }
-  .timer { height:10px; background:var(--soft); border-radius:6px; overflow:hidden; } .timer div { height:100%; background:var(--blue); border-radius:6px; width:100%; }
-  .timer div.low { background:#e5484d; }
-  .tsec { font-size:13px; color:var(--muted); margin-top:4px; }
-  form { display:flex; gap:8px; margin-top:12px; }
-  form input { flex:1; min-width:0; font:inherit; font-size:20px; padding:12px 14px; border:3px solid var(--line); border-radius:14px; outline:none; color:var(--ink); }
-  form input:focus { border-color:var(--blue); }
-  form button { padding:0 18px; font-size:20px; font-weight:700; color:#fff; background:var(--accent); border-radius:14px; box-shadow:0 4px 0 var(--accent-d); }
+  .plabel { font-size:13px; font-weight:600; letter-spacing:2px; color:var(--accent); text-transform:uppercase; }
+  .pemoji { font-size:46px; margin-top:4px; } .ptext { font-size:29px; font-weight:700; line-height:1.15; margin:4px 0 6px; }
+  .phint { font-size:14px; color:var(--muted); }
+  .inputrow { display:flex; align-items:center; gap:10px; margin-top:16px; }
+  .ring { position:relative; width:58px; height:58px; flex:none; }
+  .ring svg { transform:rotate(-90deg); } .ring span { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-size:20px; font-weight:700; }
+  .inputrow input { flex:1; min-width:0; font:inherit; font-size:20px; padding:13px 14px; border:3px solid var(--line); border-radius:14px; outline:none; color:var(--ink); }
+  .inputrow input:focus { border-color:var(--blue); }
+  .inputrow .go { padding:0 16px; height:54px; font-size:19px; font-weight:700; color:#fff; background:var(--accent); border-radius:14px; box-shadow:0 4px 0 var(--accent-d); }
   .shake { animation:shake .35s; } @keyframes shake { 20%,60% { transform:translateX(-7px); } 40%,80% { transform:translateX(7px); } }
-  .fb { min-height:24px; margin-top:10px; font-weight:500; color:var(--muted); }
-  .fb.bad { color:#d9363e; }
+  .fb { min-height:24px; margin-top:10px; font-weight:500; color:var(--muted); } .fb.bad { color:#d9363e; }
   .sugg { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-top:6px; }
-  .sugg button { background:#fff3d6; border:2px solid #ffc93c; color:var(--ink); border-radius:12px; padding:8px 14px; font-size:17px; font-weight:600; }
+  .sugg button { background:#fff3d6; border:2px solid #ffc93c; border-radius:12px; padding:8px 14px; font-size:17px; font-weight:600; }
   .sugg button.no { background:var(--soft); border-color:var(--line); font-weight:500; }
   .wrong { font-size:13px; color:var(--muted); margin-top:4px; min-height:18px; }
   /* reveal */
-  .badge { font-size:30px; font-weight:700; margin-top:6px; } .badge.miss { color:var(--muted); }
-  .pts { font-size:20px; font-weight:600; color:#18a058; } .corr { font-size:14px; color:var(--muted); margin-top:2px; }
+  .rbird { font-size:72px; line-height:1; animation:pop .5s cubic-bezier(.2,1.6,.4,1); } @keyframes pop { from { transform:scale(.2) translateY(30px); opacity:0; } }
+  .rtier { font-size:34px; font-weight:700; letter-spacing:3px; text-transform:uppercase; margin-top:6px; }
+  .rans { font-size:22px; font-weight:600; margin-top:2px; }
+  .rpts { font-size:20px; font-weight:700; margin-top:6px; color:var(--green-d); }
+  .rline { color:var(--muted); margin-top:4px; } .corr { font-size:14px; color:var(--muted); margin-top:4px; }
+  .c-Common { color:#c79a00; } .c-Solid { color:var(--blue-d); } .c-Rare { color:#159a52; } .c-Legendary { color:#e0561a; } .c-Missed { color:var(--muted); }
   .bars { margin:14px 0 4px; text-align:left; }
   .bar { position:relative; background:var(--soft); border-radius:10px; margin:6px 0; height:30px; overflow:hidden; }
   .bar i { position:absolute; inset:0 auto 0 0; background:#cfe3f7; border-radius:10px; }
   .bar.you i { background:#ffd7b0; } .bar.you { outline:2px solid var(--accent); }
   .bar span { position:relative; display:flex; justify-content:space-between; padding:0 10px; line-height:30px; font-size:15px; font-weight:500; }
-  .rare { font-size:14px; color:var(--muted); margin:8px 0 12px; }
   .note { font-size:11px; color:var(--muted); text-align:right; }
+  .rare { font-size:14px; color:var(--muted); margin:8px 0 12px; }
   /* results */
-  .score { font-size:56px; font-weight:700; text-align:center; line-height:1; color:var(--accent); }
-  .zoneName { text-align:center; font-size:20px; font-weight:600; margin:6px 0; }
-  .emojis { text-align:center; font-size:30px; letter-spacing:3px; margin:8px 0; word-break:break-all; }
-  .alist { margin:10px 0; font-size:15px; } .alist div { display:flex; justify-content:space-between; gap:8px; padding:6px 0; border-bottom:1px solid var(--line); }
+  .reshead { display:flex; justify-content:space-between; align-items:baseline; font-weight:600; color:var(--muted); font-size:14px; letter-spacing:1px; text-transform:uppercase; }
+  .score { font-size:64px; font-weight:700; line-height:1; color:var(--accent); margin-top:6px; } .score small { font-size:20px; color:var(--muted); font-weight:500; }
+  .zoneName { font-size:18px; font-weight:600; margin-top:4px; }
+  .pct { font-weight:700; color:var(--blue-d); margin:2px 0 4px; } .pctnote { font-size:12px; color:var(--muted); }
+  .sect { font-size:13px; font-weight:700; letter-spacing:2px; color:var(--muted); text-transform:uppercase; margin:16px 0 6px; }
+  svg text { font-family:Fredoka, sans-serif; }
+  .guide div { display:grid; grid-template-columns:32px 92px 1fr; gap:6px; align-items:center; padding:8px 6px; border-bottom:1px solid var(--line); font-size:14.5px; border-radius:10px; }
+  .guide div.me { background:#fff1e6; outline:2px solid var(--accent); font-weight:600; }
+  .guide b { font-size:14px; }
+  .alist div { display:flex; justify-content:space-between; gap:8px; padding:6px 0; border-bottom:1px solid var(--line); font-size:15px; }
   .alist span:last-child { font-weight:600; text-align:right; }
-  .countdown { text-align:center; color:var(--muted); margin-top:12px; font-weight:500; }
-  .banner { width:100%; min-height:60px; display:flex; align-items:center; justify-content:center; border-radius:10px; }
-  .banner.dev { border:2px dashed rgba(255,255,255,.7); color:#fff; font-size:13px; }
-  .modal { position:fixed; inset:0; background:rgba(10,30,60,.55); display:flex; align-items:center; justify-content:center; padding:16px; z-index:20; }
+  .emojis { font-size:28px; letter-spacing:3px; margin:6px 0; word-break:break-all; }
+  .countdown { text-align:center; color:var(--muted); font-weight:500; }
+  .social { background:linear-gradient(135deg,#fff,#eef6ff); }
+  /* archive / packs */
+  .list button { display:flex; width:100%; justify-content:space-between; align-items:center; background:var(--soft); border-radius:14px; padding:12px 14px; margin-top:8px; font-size:16px; font-weight:600; text-align:left; }
+  .list button small { font-weight:500; color:var(--muted); }
+  .pack { display:flex; gap:12px; align-items:center; }
+  .pack .ico { font-size:34px; }
+  /* misc */
+  #stickyAd { position:fixed; left:0; right:0; bottom:0; height:76px; display:flex; align-items:center; justify-content:center; background:rgba(255,255,255,.92); box-shadow:0 -4px 20px rgba(0,30,80,.15); z-index:30; padding:6px 10px env(safe-area-inset-bottom); }
+  #stickyAd.dev { color:var(--muted); font-size:13px; }
+  .modal { position:fixed; inset:0; background:rgba(10,30,60,.55); display:flex; align-items:center; justify-content:center; padding:16px; z-index:40; }
   .modal .card { width:min(400px,100%); text-align:center; }
   #fakeAd { position:fixed; inset:0; background:#111; color:#fff; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; font-size:22px; z-index:50; }
   #toast { position:fixed; left:50%; top:18px; transform:translateX(-50%); background:rgba(0,0,0,.8); color:#fff; padding:10px 18px; border-radius:12px; z-index:60; font-weight:500; }
-  @media (max-width:420px) { h1 { font-size:46px; } .ptext { font-size:24px; } .dot { width:22px; height:22px; font-size:13px; } }
+  @media (max-width:420px) { h1 { font-size:48px; } .ptext { font-size:25px; } .pill { min-width:78px; padding:6px 9px; } .pill b { font-size:19px; } .sq { width:15px; height:15px; } .score { font-size:54px; } }
 </style>
 </head>
 <body>
@@ -114,52 +136,65 @@ if (AD_CLIENT) adConfig({ preloadAdBreaks: 'on', sound: 'off' });
 
 <!-- HOME -->
 <div id="home" class="screen">
+  <div style="display:flex;justify-content:flex-end"><button class="iconbtn muteBtn" title="Sound">🔊</button></div>
   <div class="card">
     <div class="logo">🐦</div>
     <h1>Sky <span>Bird</span></h1>
-    <div class="tag">Name the rarest answer you can. Rare answers fly higher.</div>
-    <div id="doneBox" class="done hidden"></div>
-    <button class="big" id="dailyBtn">☀️ Daily Flight #<span id="dayNo"></span></button>
-    <button class="big blue" id="endlessBtn">∞ Endless Flight</button>
+    <div class="tag">7 prompts. 25 seconds each. Rarer answers fly higher.</div>
+    <div class="stack">
+      <div id="doneBox" class="done hidden"></div>
+      <button class="big" id="dailyBtn"></button>
+      <button class="big blue" id="endlessBtn">∞ Endless Flight</button>
+      <div class="row">
+        <button class="big ghost" id="archiveBtn">🗓️ Archive</button>
+        <button class="big ghost" id="packsBtn">🎒 Themed packs</button>
+      </div>
+    </div>
     <div class="how">
-      <b>How to play:</b> 7 prompts, 25 seconds each. Type any answer that fits. Wrong guesses only cost time. Typos are fine: we'll work out what you meant.
+      <b>How to play:</b> type any answer that fits the prompt. Wrong guesses only cost time. Typos are fine: we'll work out what you meant.
       <div class="tiers">
         <div><b>🐤</b>Common<br>+50</div><div><b>🐦</b>Solid<br>+150</div><div><b>🦜</b>Rare<br>+300</div><div><b>🦅</b>Legendary<br>+500</div>
       </div>
-      <div style="margin-top:8px">Answer fast for a speed bonus. In Endless you have 3 feathers 🪶; a timeout costs one.</div>
+      <div style="margin-top:8px">Answer fast for up to +50 speed bonus. Endless gives you 3 feathers 🪶; a timeout costs one.</div>
     </div>
     <div class="stats" id="statsBox"></div>
-    <a class="link" href="arcade.html">🎮 Bonus game: Sky Bird Arcade</a>
+    <a href="arcade.html" style="display:block;text-align:center;margin-top:14px;color:var(--blue-d);font-weight:600;text-decoration:none">🎮 Bonus game: Sky Bird Arcade</a>
   </div>
-  <div class="banner" id="bannerHome"></div>
 </div>
 
 <!-- PLAY -->
 <div id="play" class="screen hidden">
-  <div class="topbar"><span id="modeLbl"></span><div class="dots" id="dots"></div><span id="altLbl">0 ft</span></div>
-  <div class="track"><div class="fill" id="trackFill"></div><div class="bird" id="trackBird">🐦</div><div class="zone" id="zoneLbl"></div></div>
+  <div class="hud">
+    <div class="pill"><small>Altitude</small><b id="altLbl">0 ft</b></div>
+    <div class="prog"><div class="squares" id="squares"></div><div id="progLbl"></div></div>
+    <div class="pill" style="text-align:right"><small id="rightLbl">Mode</small><b id="rightVal"></b></div>
+  </div>
   <div class="card prompt">
-    <div class="pemoji" id="pEmoji"></div>
-    <div class="ptext" id="pText"></div>
     <div id="answerArea">
-      <div class="timer"><div id="timerFill"></div></div>
-      <div class="tsec" id="tSec"></div>
-      <form id="form" autocomplete="off">
-        <input id="guess" placeholder="Type an answer…" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="go">
-        <button type="submit">Go</button>
+      <div class="plabel" id="pLabel"></div>
+      <div class="pemoji" id="pEmoji"></div>
+      <div class="ptext" id="pText"></div>
+      <div class="phint">▲ rarer answers fly higher ▲</div>
+      <form class="inputrow" id="form" autocomplete="off">
+        <div class="ring"><svg width="58" height="58"><circle cx="29" cy="29" r="25" fill="none" stroke="#eef6ff" stroke-width="6"/><circle id="ringArc" cx="29" cy="29" r="25" fill="none" stroke="#2f8cff" stroke-width="6" stroke-linecap="round" stroke-dasharray="157.1" stroke-dashoffset="0"/></svg><span id="tSec">25</span></div>
+        <input id="guess" placeholder="Type one answer…" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="go">
+        <button class="go" type="submit">Fly</button>
       </form>
       <div class="fb" id="fb"></div>
       <div class="sugg" id="sugg"></div>
       <div class="wrong" id="wrongList"></div>
     </div>
     <div id="reveal" class="hidden">
-      <div class="badge" id="rBadge"></div>
-      <div class="pts" id="rPts"></div>
+      <div class="rbird" id="rBird"></div>
+      <div class="rtier" id="rTier"></div>
+      <div class="rans" id="rAns"></div>
+      <div class="rpts" id="rPts"></div>
+      <div class="rline" id="rLine"></div>
       <div class="corr" id="rCorr"></div>
       <div class="bars" id="rBars"></div>
       <div class="note">Popularity is estimated</div>
       <div class="rare" id="rRare"></div>
-      <button class="big" id="nextBtn">Next ▶</button>
+      <button class="big blue" id="nextBtn">Climb ▲</button>
     </div>
   </div>
 </div>
@@ -167,19 +202,55 @@ if (AD_CLIENT) adConfig({ preloadAdBreaks: 'on', sound: 'off' });
 <!-- RESULTS -->
 <div id="results" class="screen hidden">
   <div class="card">
-    <div class="tag" id="resTitle" style="margin:0 0 6px;font-weight:700;font-size:18px;color:var(--ink)"></div>
+    <div class="reshead"><span>🐦 Sky Bird</span><span id="resMode"></span></div>
     <div class="score" id="resScore"></div>
     <div class="zoneName" id="resZone"></div>
-    <div class="emojis" id="resEmojis"></div>
-    <div class="alist" id="resList"></div>
-    <button class="big" id="shareBtn">📣 Share result</button>
-    <div class="row" style="margin-top:12px">
-      <button class="big blue" id="resEndless">∞ Endless</button>
-      <button class="big ghost" id="resHome">🏠 Home</button>
+    <div id="distBox">
+      <div class="sect">How you compare</div>
+      <div id="distSvg"></div>
+      <div class="pct" id="resPct"></div>
+      <div class="pctnote">Compared with simulated players on these same prompts, until real player data is live.</div>
     </div>
-    <div class="countdown" id="countdown"></div>
+    <div class="sect">Flight log · higher = rarer</div>
+    <div id="logSvg"></div>
+    <div class="sect">Your answers</div>
+    <div class="alist" id="resList"></div>
+    <div class="sect">Altitude guide</div>
+    <div class="guide" id="guide"></div>
+    <div class="stack" style="margin-top:16px">
+      <div class="row"><button class="big" id="copyBtn">📋 Copy result</button><button class="big ghost" id="shareBtn" style="flex:.6">Share…</button></div>
+      <button class="big blue" id="keepBtn">∞ Keep flying</button>
+      <div class="row"><button class="big ghost" id="resArchive">🗓️ Archive</button><button class="big ghost" id="resPacks">🎒 Packs</button><button class="big ghost" id="resHome">🏠</button></div>
+    </div>
+    <div class="countdown" id="countdown" style="margin-top:12px"></div>
   </div>
-  <div class="banner" id="bannerRes"></div>
+  <div class="card social hidden" id="socialCard">
+    <div class="sect" style="margin-top:0">📸 <span id="socNet"></span></div>
+    <h2>Follow Sky Bird</h2>
+    <div style="color:var(--blue-d);font-weight:600" id="socHandle"></div>
+    <p style="color:var(--muted);margin:6px 0 12px">New prompts, rare-answer roundups and streak shout-outs.</p>
+    <a class="big" id="socLink" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none">Follow ↗</a>
+  </div>
+</div>
+
+<!-- ARCHIVE -->
+<div id="archive" class="screen hidden">
+  <div class="card">
+    <h2>🗓️ Archive</h2>
+    <div style="color:var(--muted)">Fly any past daily. Archive flights don't change your streak.</div>
+    <div class="list" id="archList"></div>
+    <button class="big ghost" style="margin-top:14px" onclick="showHome()">🏠 Home</button>
+  </div>
+</div>
+
+<!-- PACKS -->
+<div id="packs" class="screen hidden">
+  <div class="card">
+    <h2>🎒 Themed packs</h2>
+    <div style="color:var(--muted)">7 prompts from one theme. Nature is always free; watch a short ad to unlock any other pack for today.</div>
+    <div class="list" id="packList"></div>
+    <button class="big ghost" style="margin-top:14px" onclick="showHome()">🏠 Home</button>
+  </div>
 </div>
 
 <!-- OUT OF FEATHERS -->
@@ -188,11 +259,14 @@ if (AD_CLIENT) adConfig({ preloadAdBreaks: 'on', sound: 'off' });
     <div style="font-size:44px">🪶</div>
     <h2 style="margin:6px 0">Out of feathers!</h2>
     <p style="color:var(--muted)">You're at <b id="contAlt"></b>. Keep climbing?</p>
-    <button class="big green" id="contAd">📺 Watch an ad for +1 feather</button>
-    <button class="big ghost" id="contEnd">Land and see results</button>
+    <div class="stack">
+      <button class="big green" id="contAd">📺 Watch an ad for +1 feather</button>
+      <button class="big ghost" id="contEnd">Land and see results</button>
+    </div>
   </div>
 </div>
 
+<div id="stickyAd"></div>
 <div id="fakeAd" class="hidden"><div>📺 Ad playing (dev mode)</div><div id="fakeAdT">3</div></div>
 <div id="toast" class="hidden"></div>
 
@@ -208,31 +282,71 @@ const fmt = n => Math.round(n).toLocaleString();
 
 // ---------- content ----------
 const CATS = SKY_CATEGORIES.map(SkyMatch.parseCategory);
-const PER = 25, DAILY_N = 7, LAUNCH = new Date(2026, 11, 6);
+const catIdx = p => CATS.findIndex(c => c.p === p);
+const PER = 25, N = 7, LAUNCH = new Date(2026, 10, 1), MAXPTS = N * 550;
 const TIERS = [
-  { min: 8, e: '🐤', n: 'Common', pts: 50 },
-  { min: 2, e: '🐦', n: 'Solid', pts: 150 },
-  { min: 0.4, e: '🦜', n: 'Rare', pts: 300 },
-  { min: 0, e: '🦅', n: 'Legendary', pts: 500 }
+  { min: 8, e: '🐤', n: 'Common', pts: 50, line: 'Popular pick. Half the flock said that.' },
+  { min: 2, e: '🐦', n: 'Solid', pts: 150, line: 'Solid. Up above the rooftops.' },
+  { min: 0.4, e: '🦜', n: 'Rare', pts: 300, line: 'Rare air. Nice find.' },
+  { min: 0, e: '🦅', n: 'Legendary', pts: 500, line: 'Legendary. Hardly anyone flies this high.' }
 ];
-const MISS = { e: '☁️', n: 'Missed', pts: 0 };
-const ZONES = [[0, '🌳 Treetops'], [700, '☁️ Low Clouds'], [1500, '🌤️ Cloud Nine'], [2300, '✈️ Jet Stream'], [3100, '🚀 Edge of Space'], [4200, '🛰️ Orbit'], [7000, '🌙 The Moon']];
+const MISS = { e: '☁️', n: 'Missed', pts: 0, line: 'Lost in the clouds.' };
 const tierOf = pop => TIERS.find(t => pop >= t.min);
-const zoneOf = alt => ZONES.filter(z => alt >= z[0]).pop()[1];
-function dayNum(d = new Date()) { const a = new Date(d.getFullYear(), d.getMonth(), d.getDate()); return Math.round((a - LAUNCH) / 864e5) + 1; }
-function rng(seed) { return () => { seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
-function shuffled(n, r) { const a = [...Array(n).keys()]; for (let i = n - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
-function dailyCats(n) { return shuffled(CATS.length, rng(n * 9973 + 17)).slice(0, DAILY_N); }
+const tierByName = n => TIERS.find(t => t.n === n) || MISS;
+const BANDS = [
+  [0, '🌳', 'Treetops', 'Still in the nest. Plenty of sky above you.'],
+  [700, '☁️', 'Low Clouds', 'Off the ground and flapping. Good start.'],
+  [1500, '🌤️', 'Cloud Nine', 'Rare air. Well flown.'],
+  [2300, '✈️', 'Jet Stream', 'Cruising with the jets. Seriously high.'],
+  [3100, '🚀', 'Edge of Space', 'Barely anyone gets up here. Absurd.'],
+  [4200, '🛰️', 'Orbit', 'Endless legend. You left the sky behind.'],
+  [7000, '🌙', 'The Moon', 'You flew to the Moon. On answers alone.']
+];
+const bandOf = s => BANDS.filter(b => s >= b[0]).pop();
+const zoneOf = s => { const b = bandOf(s); return b[1] + ' ' + b[2]; };
+const PACKS = [
+  { id: 'nature', icon: '🌿', name: 'Nature', free: true, cats: ['Name a bird', 'Name an ocean animal', 'Name a kind of tree', 'Name a flower', 'Name an insect', 'Name a dog breed', 'Name a dinosaur', 'Name a fruit', 'Name a vegetable'] },
+  { id: 'food', icon: '🍽️', name: 'Food & Kitchen', cats: ['Name a fruit', 'Name a vegetable', 'Name a pizza topping', 'Name a breakfast food', 'Name a cheese', 'Name a pasta shape', 'Name a spice or herb'] },
+  { id: 'places', icon: '🌍', name: 'Places & Languages', cats: ['Name a US state', 'Name a country in Europe', 'Name a capital city in Europe', 'Name a language', 'Name a planet or dwarf planet', 'Name a US president', 'Name a car brand'] },
+  { id: 'brain', icon: '🧠', name: 'Science & History', cats: ['Name a chemical element', 'Name a planet or dwarf planet', 'Name a dinosaur', 'Name a Greek god or goddess', 'Name a US president', 'Name a part of the body', 'Name a gemstone', 'Name a Shakespeare play'] },
+  { id: 'fun', icon: '🎲', name: 'Fun & Games', cats: ['Name a board game', 'Name a sport played with a ball', 'Name a musical instrument', 'Name a color', 'Name a zodiac sign', 'Name a car brand', 'Name a word from the NATO phonetic alphabet'] }
+].map(p => ({ ...p, idx: p.cats.map(catIdx).filter(i => i >= 0) }));
 
-// ---------- sky background (climbs with your score) ----------
+function dayNum(d = new Date()) { const a = new Date(d.getFullYear(), d.getMonth(), d.getDate()); return Math.round((a - LAUNCH) / 864e5) + 1; }
+function dateOf(n) { const d = new Date(LAUNCH); d.setDate(d.getDate() + n - 1); return d; }
+function rng(seed) { return () => { seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function shuffle(a, r) { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function dailyCats(n) { return shuffle([...CATS.keys()], rng(n * 9973 + 17)).slice(0, N); }
+
+// ---------- simulated players (stand-in until real answer data) ----------
+function simulate(idxs, n = 1500) {
+  const r = rng(idxs.reduce((a, b) => (a * 31 + b) | 0, 7));
+  const SK = [0, 0.25, 0.5, 0.75, 1];
+  const cum = idxs.map(ci => SK.map(s => { let t = 0; return CATS[ci].entries.map(e => (t += Math.pow(e.pop, 1 - 0.7 * s))); }));
+  const out = [];
+  for (let p = 0; p < n; p++) {
+    const sk = (r() * 5) | 0, miss = 0.14 - sk * 0.025;
+    let sc = 0;
+    for (let k = 0; k < idxs.length; k++) {
+      if (r() < miss) continue;
+      const c = cum[k][sk], x = r() * c[c.length - 1];
+      let j = 0; while (c[j] < x) j++;
+      sc += tierOf(CATS[idxs[k]].entries[j].pop).pts + Math.round(5 + r() * 40);
+    }
+    out.push(sc);
+  }
+  return out;
+}
+
+// ---------- sky background ----------
 const sky = $('sky'), sctx = sky.getContext('2d');
-let skyAlt = 0, skyTarget = 0, clouds = [], stars = [];
+let skyAlt = 0, skyTarget = 0;
+const clouds = Array.from({ length: 9 }, () => ({ x: Math.random(), y: Math.random(), s: 0.6 + Math.random(), v: 0.004 + Math.random() * 0.01 }));
+const stars = Array.from({ length: 90 }, () => ({ x: Math.random(), y: Math.random(), s: Math.random() * 1.6 + 0.4 }));
 function sizeSky() { sky.width = innerWidth; sky.height = innerHeight; }
 addEventListener('resize', sizeSky); sizeSky();
-for (let i = 0; i < 9; i++) clouds.push({ x: Math.random(), y: Math.random(), s: 0.6 + Math.random(), v: 0.004 + Math.random() * 0.01 });
-for (let i = 0; i < 90; i++) stars.push({ x: Math.random(), y: Math.random(), s: Math.random() * 1.6 + 0.4 });
-function mix(a, b, t) { return a.map((v, i) => Math.round(v + (b[i] - v) * t)); }
-function drawSky(t) {
+const mix = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t));
+function drawSky() {
   skyAlt += (skyTarget - skyAlt) * 0.04;
   const f = Math.min(1, skyAlt / 4000), W = sky.width, H = sky.height;
   const top = f < 0.5 ? mix([79, 179, 255], [36, 92, 190], f * 2) : mix([36, 92, 190], [8, 12, 40], (f - 0.5) * 2);
@@ -259,7 +373,7 @@ const Ads = {
     adBreak({ type: 'next', name: 'between-flights', beforeAd: () => { started = true; }, adBreakDone: fin });
     setTimeout(() => { if (!started) fin(); }, 1500);
   },
-  rewarded(cb) {
+  rewarded(name, cb) {
     if (!AD_CLIENT) {
       const el = $('fakeAd'); el.classList.remove('hidden'); let n = 3; $('fakeAdT').textContent = n;
       const iv = setInterval(() => { n--; $('fakeAdT').textContent = n; if (n <= 0) { clearInterval(iv); el.classList.add('hidden'); cb(true); } }, 1000);
@@ -267,26 +381,25 @@ const Ads = {
     }
     let finished = false, started = false, viewed = false;
     const fin = ok => { if (!finished) { finished = true; cb(ok); } };
-    adBreak({ type: 'reward', name: 'extra-feather', beforeReward: show => { started = true; show(); }, adViewed: () => { viewed = true; }, adDismissed: () => { viewed = false; }, adBreakDone: () => fin(viewed) });
-    setTimeout(() => { if (!started) { fin(false); toast('No ad available right now'); } }, 2000);
+    adBreak({ type: 'reward', name, beforeReward: show => { started = true; show(); }, adViewed: () => { viewed = true; }, adDismissed: () => { viewed = false; }, adBreakDone: () => fin(viewed) });
+    setTimeout(() => { if (!started) { fin(false); toast('No ad available right now, try again soon'); } }, 2000);
   }
 };
-function renderBanner(id) {
-  const el = $(id);
-  if (!AD_CLIENT || !BANNER_SLOT) { el.className = 'banner dev'; el.textContent = 'Banner ad space (set AD_CLIENT + BANNER_SLOT)'; return; }
-  if (el.dataset.filled) return;
-  el.dataset.filled = '1'; el.className = 'banner';
-  el.innerHTML = `<ins class="adsbygoogle" style="display:block;width:100%" data-ad-client="${AD_CLIENT}" data-ad-slot="${BANNER_SLOT}" data-ad-format="horizontal" data-full-width-responsive="true"></ins>`;
+(function stickyBanner() {
+  const el = $('stickyAd');
+  if (!AD_CLIENT || !BANNER_SLOT) { el.className = 'dev'; el.textContent = 'Sticky banner ad (set AD_CLIENT + BANNER_SLOT)'; return; }
+  el.innerHTML = `<ins class="adsbygoogle" style="display:inline-block;width:min(728px,100%);height:64px" data-ad-client="${AD_CLIENT}" data-ad-slot="${BANNER_SLOT}"></ins>`;
   try { adsbygoogle.push({}); } catch (e) {}
-}
+})();
 function toast(msg) { const t = $('toast'); t.textContent = msg; t.classList.remove('hidden'); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.add('hidden'), 2200); }
 
 // ---------- sound ----------
-let actx = null;
+let actx = null, muted = store.get('muted', false);
 function chirp(notes) {
+  if (muted) return;
   try {
     actx = actx || new (window.AudioContext || window.webkitAudioContext)();
-    notes.forEach(([f, at, d], i) => {
+    notes.forEach(([f, at, d]) => {
       const t = actx.currentTime + at, o = actx.createOscillator(), g = actx.createGain();
       o.type = 'triangle'; o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(f * 1.3, t + d);
       g.gain.setValueAtTime(0.06, t); g.gain.exponentialRampToValueAtTime(0.0001, t + d);
@@ -295,85 +408,95 @@ function chirp(notes) {
   } catch (e) {}
 }
 const SFX = { Common: [[520, 0, .1]], Solid: [[520, 0, .1], [660, .09, .1]], Rare: [[520, 0, .1], [660, .09, .1], [880, .18, .14]], Legendary: [[520, 0, .1], [660, .08, .1], [880, .16, .1], [1175, .24, .25]], Missed: [[300, 0, .25]], wrong: [[200, 0, .12]] };
+function syncMute() { document.querySelectorAll('.muteBtn').forEach(b => b.textContent = muted ? '🔇' : '🔊'); }
+document.querySelectorAll('.muteBtn').forEach(b => b.onclick = () => { muted = !muted; store.set('muted', muted); syncMute(); });
+syncMute();
 
 // ---------- game ----------
 let G = null, raf = 0;
-function show(id) { for (const s of ['home', 'play', 'results']) $(s).classList.toggle('hidden', s !== id); scrollTo(0, 0); }
+const SCREENS = ['home', 'play', 'results', 'archive', 'packs'];
+function show(id) { for (const s of SCREENS) $(s).classList.toggle('hidden', s !== id); scrollTo(0, 0); }
+const getDays = () => store.get('days', {});
+const modeLabel = g => g.mode === 'daily' ? `Daily #${g.day}` : g.mode === 'archive' ? `Archive #${g.day}` : g.mode === 'pack' ? `${g.pack.icon} ${g.pack.name}` : '∞ Endless';
 
-function startDaily() {
-  const day = dayNum(), rec = store.get('daily', null);
-  if (rec && rec.day === day) { showResults(rec); return; }
-  G = { mode: 'daily', day, queue: dailyCats(day), i: 0, score: 0, results: [], feathers: Infinity };
+function begin(g) {
+  G = Object.assign({ i: 0, score: 0, results: [], feathers: Infinity, continued: false }, g);
   show('play'); nextPrompt();
 }
+function startDaily(day = dayNum()) {
+  const rec = getDays()[day];
+  if (rec) return showResults(rec);
+  begin({ mode: day === dayNum() ? 'daily' : 'archive', day, queue: dailyCats(day), n: N });
+}
 function startEndless() {
-  const go = () => {
-    G = { mode: 'endless', queue: shuffled(CATS.length, Math.random), i: 0, score: 0, results: [], feathers: 3, continued: false };
-    show('play'); nextPrompt();
-  };
-  const n = store.get('endlessRuns', 0) + 1; store.set('endlessRuns', n);
-  if (n > 1 && n % 2 === 1) Ads.interstitial(go); else go();
+  const go = () => begin({ mode: 'endless', queue: shuffle([...CATS.keys()], Math.random), n: Infinity, feathers: 3 });
+  const runs = store.get('runs', 0) + 1; store.set('runs', runs);
+  if (runs > 1 && runs % 2 === 1) Ads.interstitial(go); else go();
+}
+function startPack(pack) {
+  const go = () => begin({ mode: 'pack', pack, queue: shuffle(pack.idx, Math.random).slice(0, N), n: Math.min(N, pack.idx.length) });
+  const runs = store.get('runs', 0) + 1; store.set('runs', runs);
+  if (runs > 1 && runs % 2 === 1) Ads.interstitial(go); else go();
 }
 
-function renderTop() {
-  $('modeLbl').textContent = G.mode === 'daily' ? '#' + G.day : '∞ ' + '🪶'.repeat(Math.max(0, G.feathers));
-  const dots = $('dots');
-  if (G.mode === 'daily') {
-    dots.innerHTML = Array.from({ length: DAILY_N }, (_, i) => `<div class="dot ${i === G.i && G.phase === 'answer' ? 'cur' : ''}">${G.results[i] ? G.results[i].tier.e : ''}</div>`).join('');
-  } else dots.innerHTML = `<span style="font-size:15px">${G.results.length} answered</span>`;
+function renderHud() {
   $('altLbl').textContent = fmt(G.score) + ' ft';
-  const max = G.mode === 'daily' ? 3850 : Math.max(4200, G.score * 1.15);
-  const pct = Math.min(100, G.score / max * 100);
-  $('trackFill').style.width = pct + '%'; $('trackBird').style.left = Math.max(4, Math.min(96, pct)) + '%';
-  $('zoneLbl').textContent = zoneOf(G.score);
+  if (G.n !== Infinity) {
+    $('squares').innerHTML = Array.from({ length: G.n }, (_, i) => { const r = G.results[i]; return `<div class="sq ${r ? 't-' + r.tier.n : ''} ${i === G.i && G.phase === 'answer' ? 'cur' : ''}"></div>`; }).join('');
+    $('progLbl').textContent = `Prompt ${Math.min(G.i + 1, G.n)} of ${G.n}`;
+    $('rightLbl').textContent = G.mode === 'pack' ? 'Pack' : G.mode === 'archive' ? 'Archive' : 'Daily';
+    $('rightVal').textContent = G.mode === 'pack' ? G.pack.icon : '#' + G.day;
+  } else {
+    $('squares').innerHTML = G.results.slice(-10).map(r => `<div class="sq t-${r.tier.n}"></div>`).join('');
+    $('progLbl').textContent = `Prompt ${G.results.length + (G.phase === 'answer' ? 1 : 0)} · ∞`;
+    $('rightLbl').textContent = 'Feathers';
+    $('rightVal').textContent = G.feathers > 0 ? '🪶'.repeat(G.feathers) : '—';
+  }
   skyTarget = G.score;
 }
 
 function nextPrompt() {
-  if (G.mode === 'daily' && G.i >= DAILY_N) return finish();
+  if (G.i >= G.n) return finish();
   if (G.mode === 'endless') {
-    if (G.feathers <= 0) { if (!G.continued) return offerContinue(); return finish(); }
-    if (G.i >= G.queue.length) { G.queue = shuffled(CATS.length, Math.random); G.i = 0; G.lap = true; }
+    if (G.feathers <= 0) return G.continued ? finish() : offerContinue();
+    if (G.i >= G.queue.length) { G.queue = G.queue.concat(shuffle([...CATS.keys()], Math.random)); }
   }
   G.cat = CATS[G.queue[G.i]]; G.phase = 'answer'; G.wrong = [];
+  $('pLabel').textContent = G.n === Infinity ? `Prompt ${G.i + 1}` : `Prompt ${G.i + 1} of ${G.n}`;
   $('pEmoji').textContent = G.cat.e; $('pText').textContent = G.cat.p;
   $('answerArea').classList.remove('hidden'); $('reveal').classList.add('hidden');
   $('fb').textContent = ''; $('fb').className = 'fb'; $('sugg').innerHTML = ''; $('wrongList').textContent = '';
-  const inp = $('guess'); inp.value = ''; inp.disabled = false; inp.focus();
-  renderTop();
+  const inp = $('guess'); inp.value = ''; inp.focus();
+  renderHud();
   G.t0 = performance.now();
   cancelAnimationFrame(raf); tick();
 }
-function timeLeft() { return Math.max(0, PER - (performance.now() - G.t0) / 1000); }
+const timeLeft = () => Math.max(0, PER - (performance.now() - G.t0) / 1000);
 function tick() {
   if (!G || G.phase !== 'answer') return;
-  const left = timeLeft(), f = $('timerFill');
-  f.style.width = (left / PER * 100) + '%'; f.classList.toggle('low', left < 6);
-  $('tSec').textContent = Math.ceil(left) + 's';
+  const left = timeLeft(), arc = $('ringArc');
+  arc.setAttribute('stroke-dashoffset', 157.1 * (1 - left / PER));
+  arc.setAttribute('stroke', left < 6 ? '#e5484d' : '#2f8cff');
+  $('tSec').textContent = Math.ceil(left);
   if (left <= 0) return resolve(null, null);
   raf = requestAnimationFrame(tick);
 }
 
 function submitGuess(raw) {
   if (!G || G.phase !== 'answer') return;
-  const r = SkyMatch.match(G.cat, raw);
-  const fb = $('fb'), sugg = $('sugg');
+  const r = SkyMatch.match(G.cat, raw), fb = $('fb'), sugg = $('sugg');
   sugg.innerHTML = '';
   if (r.kind === 'empty') return;
   if (r.kind === 'exact') return resolve(r.entry, null);
   if (r.kind === 'fixed') return resolve(r.entry, raw);
   if (r.kind === 'suggest') {
-    fb.className = 'fb'; fb.textContent = `Did you mean…`;
-    r.options.forEach(e => {
-      const b = document.createElement('button'); b.type = 'button'; b.textContent = e.name;
-      b.onclick = () => resolve(e, raw); sugg.appendChild(b);
-    });
+    fb.className = 'fb'; fb.textContent = 'Did you mean…';
+    r.options.forEach(e => { const b = document.createElement('button'); b.type = 'button'; b.textContent = e.name; b.onclick = () => resolve(e, raw); sugg.appendChild(b); });
     const no = document.createElement('button'); no.type = 'button'; no.className = 'no'; no.textContent = 'No, keep typing';
-    no.onclick = () => { sugg.innerHTML = ''; fb.textContent = ''; const i = $('guess'); i.select(); i.focus(); };
+    no.onclick = () => { sugg.innerHTML = ''; fb.textContent = ''; $('guess').select(); $('guess').focus(); };
     sugg.appendChild(no);
     return;
   }
-  // miss
   G.wrong.push(raw.trim());
   fb.className = 'fb bad'; fb.textContent = `“${raw.trim()}” isn't on our list. Try another!`;
   $('wrongList').textContent = G.wrong.length > 1 ? 'Tried: ' + G.wrong.slice(-5).join(', ') : '';
@@ -383,120 +506,176 @@ function submitGuess(raw) {
 
 function resolve(entry, typed) {
   G.phase = 'reveal'; cancelAnimationFrame(raf);
-  const left = timeLeft();
   const tier = entry ? tierOf(entry.pop) : MISS;
-  const speed = entry ? Math.round(left / PER * 50) : 0;
+  const speed = entry ? Math.round(timeLeft() / PER * 50) : 0;
   const pts = tier.pts + speed;
   G.score += pts;
-  G.results.push({ p: G.cat.p, e: G.cat.e, name: entry ? entry.name : null, tier, pts });
+  G.results.push({ p: G.cat.p, e: G.cat.e, ci: G.queue[G.i], name: entry ? entry.name : null, tier, pts });
   if (!entry && G.mode === 'endless') G.feathers--;
   G.i++;
   chirp(SFX[tier.n]);
 
   $('answerArea').classList.add('hidden'); $('reveal').classList.remove('hidden');
-  const badge = $('rBadge');
-  badge.className = 'badge' + (entry ? '' : ' miss');
-  badge.textContent = entry ? `${tier.e} ${entry.name} · ${tier.n}!` : `${MISS.e} Time's up!`;
-  $('rPts').textContent = entry ? `+${pts} ft` + (speed ? ` (incl. +${speed} speed)` : '') : (G.mode === 'endless' ? 'Lost a feather 🪶' : '+0 ft');
+  $('rBird').textContent = tier.e;
+  $('rTier').textContent = entry ? tier.n : "Time's up";
+  $('rTier').className = 'rtier c-' + tier.n;
+  $('rAns').textContent = entry ? `“${entry.name}”` : '';
+  $('rPts').textContent = entry ? `+${pts} · climb ${pts} ft` + (speed ? ` (+${speed} speed)` : '') : (G.mode === 'endless' ? 'Lost a feather 🪶' : '+0 ft');
+  $('rLine').textContent = tier.line;
   $('rCorr').textContent = typed && SkyMatch.key(typed) !== SkyMatch.key(entry.name) ? `✏️ You typed “${typed.trim()}”, we read it as ${entry.name}` : '';
-  // popularity bars
   const top = [...G.cat.entries].sort((a, b) => b.pop - a.pop).slice(0, 5);
   if (entry && !top.includes(entry)) top.push(entry);
   const maxPop = top[0].pop;
   $('rBars').innerHTML = top.map(e => {
-    const pct = e.pop / G.cat.total * 100;
-    const lbl = pct < 0.1 ? '<0.1%' : pct.toFixed(pct < 1 ? 1 : 0) + '%';
+    const pct = e.pop / G.cat.total * 100, lbl = pct < 0.1 ? '<0.1%' : pct.toFixed(pct < 1 ? 1 : 0) + '%';
     return `<div class="bar ${e === entry ? 'you' : ''}"><i style="width:${Math.max(3, e.pop / maxPop * 100)}%"></i><span><span>${e === entry ? '👉 ' : ''}${esc(e.name)}</span><span>${lbl}</span></span></div>`;
   }).join('');
-  const rare = [...G.cat.entries].sort((a, b) => a.pop - b.pop).filter(e => e !== entry).slice(0, 3).map(e => e.name);
-  $('rRare').textContent = '🦅 Rarest answers on our list: ' + rare.join(', ');
-  const last = G.mode === 'daily' && G.i >= DAILY_N;
-  const out = G.mode === 'endless' && G.feathers <= 0;
-  $('nextBtn').textContent = last ? 'See results 🏁' : out ? 'Continue ▶' : 'Next ▶';
-  renderTop();
+  $('rRare').textContent = '🦅 Rarest answers on our list: ' + [...G.cat.entries].sort((a, b) => a.pop - b.pop).filter(e => e !== entry).slice(0, 3).map(e => e.name).join(', ');
+  const last = G.i >= G.n, out = G.mode === 'endless' && G.feathers <= 0;
+  $('nextBtn').textContent = last ? 'Land and see results 🏁' : out ? 'Continue ▲' : 'Climb ▲';
+  renderHud();
   $('nextBtn').focus();
 }
 
-function offerContinue() {
-  $('contAlt').textContent = fmt(G.score) + ' ft';
-  $('contModal').classList.remove('hidden');
-}
+function offerContinue() { $('contAlt').textContent = fmt(G.score) + ' ft'; $('contModal').classList.remove('hidden'); }
 $('contAd').onclick = () => {
   $('contModal').classList.add('hidden');
-  Ads.rewarded(ok => { if (ok) { G.continued = true; G.feathers = 1; toast('+1 feather 🪶'); nextPrompt(); } else finish(); });
+  Ads.rewarded('extra-feather', ok => { if (ok) { G.continued = true; G.feathers = 1; toast('+1 feather 🪶'); nextPrompt(); } else { G.continued = true; finish(); } });
 };
 $('contEnd').onclick = () => { $('contModal').classList.add('hidden'); G.continued = true; finish(); };
 
 function finish() {
   G.phase = 'over';
-  const rec = { mode: G.mode, day: G.day, score: G.score, results: G.results.map(r => ({ p: r.p, e: r.e, name: r.name, t: r.tier.e, n: r.tier.n })) };
-  const st = store.get('stats', { played: 0, streak: 0, maxStreak: 0, lastDay: 0, best: 0, bestEndless: 0, legendary: 0 });
-  st.legendary += G.results.filter(r => r.tier.n === 'Legendary').length;
-  if (G.mode === 'daily') {
-    st.played++;
-    st.streak = st.lastDay === G.day - 1 ? st.streak + 1 : 1;
-    st.maxStreak = Math.max(st.maxStreak, st.streak); st.lastDay = G.day;
+  const rec = { mode: G.mode, day: G.day, pack: G.pack ? G.pack.id : null, score: G.score, cats: G.results.map(r => r.ci), results: G.results.map(r => ({ p: r.p, e: r.e, name: r.name, t: r.tier.e, n: r.tier.n })) };
+  const st = store.get('stats', { played: 0, streak: 0, maxStreak: 0, lastDay: 0, best: 0, bestEndless: 0 });
+  if (G.mode === 'daily' || G.mode === 'archive') {
+    const days = getDays(); days[G.day] = rec; store.set('days', days);
+    if (G.mode === 'daily') { st.played++; st.streak = st.lastDay === G.day - 1 ? st.streak + 1 : 1; st.maxStreak = Math.max(st.maxStreak, st.streak); st.lastDay = G.day; }
     rec.newBest = G.score > st.best; st.best = Math.max(st.best, G.score);
-    store.set('daily', rec);
-  } else { rec.newBest = G.score > st.bestEndless; st.bestEndless = Math.max(st.bestEndless, G.score); }
+  } else if (G.mode === 'endless') { rec.newBest = G.score > st.bestEndless; st.bestEndless = Math.max(st.bestEndless, G.score); }
   store.set('stats', st);
   showResults(rec);
 }
 
+// ---------- results ----------
+function distSvg(sims, score) {
+  const W = 340, H = 120, B = 40, max = MAXPTS, bins = new Array(B).fill(0);
+  for (const s of sims) bins[Math.min(B - 1, Math.floor(s / max * B))]++;
+  const sm = bins.map((v, i) => (bins[i - 1] || 0) * 0.25 + v * 0.5 + (bins[i + 1] || 0) * 0.25);
+  const top = Math.max(...sm), x = i => 10 + i / (B - 1) * (W - 20), y = v => H - 22 - v / top * (H - 34);
+  let d = `M ${x(0)} ${H - 22}`; sm.forEach((v, i) => { d += ` L ${x(i).toFixed(1)} ${y(v).toFixed(1)}`; }); d += ` L ${x(B - 1)} ${H - 22} Z`;
+  const yx = 10 + Math.min(1, score / max) * (W - 20);
+  const ticks = [0, 1000, 2000, 3000].map(t => `<text x="${10 + t / max * (W - 20)}" y="${H - 6}" font-size="10" fill="#5b7290" text-anchor="middle">${t}</text>`).join('');
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%"><path d="${d}" fill="#cfe3f7" stroke="#2f8cff" stroke-width="2"/><line x1="10" x2="${W - 10}" y1="${H - 22}" y2="${H - 22}" stroke="#dcebfa"/>${ticks}<line x1="${yx}" x2="${yx}" y1="14" y2="${H - 22}" stroke="#ff7a3d" stroke-width="2.5"/><circle cx="${yx}" cy="14" r="4" fill="#ff7a3d"/><text x="${Math.min(W - 18, Math.max(18, yx))}" y="10" font-size="11" font-weight="700" fill="#ff7a3d" text-anchor="middle">YOU</text></svg>`;
+}
+function logSvg(results) {
+  const rs = results.slice(-14), W = 340, H = 170, G0 = H - 18;
+  const lvl = { Common: 118, Solid: 88, Rare: 56, Legendary: 24, Missed: G0 - 10 };
+  const x = i => rs.length === 1 ? (W + 56) / 2 : 74 + i / (rs.length - 1) * (W - 90);
+  const lines = [['Legendary', 24], ['Rare', 56], ['Solid', 88], ['Common', 118]].map(([n, yy]) => `<line x1="56" x2="${W}" y1="${yy}" y2="${yy}" stroke="#e3eef9" stroke-dasharray="4 4"/><text x="0" y="${yy + 4}" font-size="11" fill="#7d93ab">${n}</text>`).join('');
+  const marks = rs.map((r, i) => {
+    const yy = lvl[r.n], col = { Common: '#e0b400', Solid: '#2f8cff', Rare: '#25b86a', Legendary: '#ff7a3d', Missed: '#c3ccd8' }[r.n];
+    return `${r.n !== 'Missed' ? `<line x1="${x(i)}" x2="${x(i)}" y1="${G0}" y2="${yy + 10}" stroke="${col}" stroke-width="2"/>` : ''}<text x="${x(i)}" y="${yy + 8}" font-size="20" text-anchor="middle">${r.t}</text><text x="${x(i)}" y="${H - 3}" font-size="10" fill="#5b7290" text-anchor="middle">${results.length - rs.length + i + 1}</text>`;
+  }).join('');
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%">${lines}<line x1="0" x2="${W}" y1="${G0}" y2="${G0}" stroke="#9bd18b" stroke-width="3"/>${marks}</svg>`;
+}
+function recLabel(rec) {
+  if (rec.mode === 'pack') { const p = PACKS.find(p => p.id === rec.pack); return p ? `${p.icon} ${p.name}` : 'Pack'; }
+  return rec.mode === 'endless' ? '∞ Endless' : `#${rec.day} complete`;
+}
 function shareText(rec) {
   const emo = rec.results.map(r => r.t).join('');
   const url = location.origin + location.pathname.replace(/index\.html$/, '');
-  return rec.mode === 'daily'
-    ? `Sky Bird #${rec.day} 🐦\n${fmt(rec.score)} ft · ${zoneOf(rec.score)}\n${emo}\n${url}`
-    : `Sky Bird ∞ 🐦\n${fmt(rec.score)} ft · ${rec.results.length} prompts\n${emo.length > 40 ? [...emo].slice(0, 20).join('') + '…' : emo}\n${url}`;
+  const head = rec.mode === 'endless' ? 'Sky Bird ∞' : rec.mode === 'pack' ? `Sky Bird ${recLabel(rec)}` : `Sky Bird #${rec.day}`;
+  const body = rec.mode === 'endless' ? `${fmt(rec.score)} ft · ${rec.results.length} prompts` : `${fmt(rec.score)} ft · ${zoneOf(rec.score)}`;
+  const e = [...emo].length > 21 ? [...emo].slice(0, 20).join('') + '…' : emo;
+  return `${head} 🐦\n${body}\n${e}\n${url}`;
 }
 let lastRec = null, cdTimer = 0;
 function showResults(rec) {
   lastRec = rec; show('results');
-  $('resTitle').textContent = (rec.mode === 'daily' ? `Daily Flight #${rec.day}` : 'Endless Flight ∞') + (rec.newBest ? ' · 🏆 New best!' : '');
-  $('resScore').textContent = fmt(rec.score) + ' ft';
-  $('resZone').textContent = 'You reached ' + zoneOf(rec.score);
-  $('resEmojis').textContent = rec.results.map(r => r.t).join('');
+  $('resMode').textContent = recLabel(rec) + (rec.newBest ? ' · 🏆 best' : '');
+  $('resScore').innerHTML = fmt(rec.score) + (rec.mode === 'endless' ? ' <small>ft</small>' : ` <small>/ ${fmt(MAXPTS)} ft</small>`);
+  const band = bandOf(rec.score);
+  $('resZone').textContent = `${band[1]} ${band[2]} · ${band[3]}`;
+  const fixed = rec.mode !== 'endless' && rec.cats && rec.cats.length;
+  $('distBox').classList.toggle('hidden', !fixed);
+  if (fixed) {
+    const sims = simulate(rec.cats), pct = Math.round(sims.filter(s => s < rec.score).length / sims.length * 100);
+    $('distSvg').innerHTML = distSvg(sims, rec.score);
+    $('resPct').textContent = `Better than ~${pct}% of players on ${rec.mode === 'pack' ? 'this pack' : 'Daily #' + rec.day}`;
+  }
+  $('logSvg').innerHTML = logSvg(rec.results);
   $('resList').innerHTML = rec.results.map(r => `<div><span>${r.e} ${esc(r.p.replace(/^Name an? /, ''))}</span><span>${r.name ? esc(r.name) + ' ' + r.t : '☁️ —'}</span></div>`).join('');
-  $('resEndless').textContent = rec.mode === 'daily' ? '∞ Play Endless' : '↻ Fly again';
+  const bands = rec.mode === 'endless' ? BANDS : BANDS.slice(0, 5);
+  $('guide').innerHTML = bands.map((b, i) => { const hi = (bands[i + 1] || [Infinity])[0] - 1; return `<div class="${b === band ? 'me' : ''}"><span style="font-size:20px">${b[1]}</span><b>${fmt(b[0])}${hi === Infinity ? '+' : '–' + fmt(hi)}</b><span>${b[2]}. ${b[3]}</span></div>`; }).join('');
+  $('keepBtn').textContent = rec.mode === 'endless' ? '↻ Fly again ∞' : '∞ Keep flying';
   skyTarget = rec.score;
   clearInterval(cdTimer);
   const cd = () => {
-    if (rec.mode !== 'daily') { $('countdown').textContent = ''; return; }
+    if (rec.mode !== 'daily') return;
     const now = new Date(), next = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1), s = Math.floor((next - now) / 1000);
     $('countdown').textContent = `Next daily flight in ${String(s / 3600 | 0).padStart(2, '0')}:${String(s / 60 % 60 | 0).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
   };
-  cd(); cdTimer = setInterval(cd, 1000);
-  renderBanner('bannerRes');
+  $('countdown').textContent = ''; cd(); cdTimer = setInterval(cd, 1000);
+  const soc = !!SOCIAL.url;
+  $('socialCard').classList.toggle('hidden', !soc);
+  if (soc) { $('socNet').textContent = SOCIAL.network; $('socHandle').textContent = SOCIAL.handle; $('socLink').href = SOCIAL.url; }
+}
+
+// ---------- archive & packs ----------
+function showArchive() {
+  show('archive');
+  const days = getDays(), today = dayNum();
+  let html = '';
+  for (let d = today; d >= 1; d--) {
+    const rec = days[d], dt = dateOf(d).toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+    html += `<button data-day="${d}"><span>#${d} <small>· ${dt}${d === today ? ' · today' : ''}</small></span><span>${rec ? fmt(rec.score) + ' ft ' + rec.results.map(r => r.t).join('') : '<small>Fly ▲</small>'}</span></button>`;
+  }
+  $('archList').innerHTML = html;
+  $('archList').querySelectorAll('button').forEach(b => b.onclick = () => startDaily(+b.dataset.day));
+}
+function packUnlocked(p) { return p.free || (store.get('unlocks', {})[p.id] === dayNum()); }
+function showPacks() {
+  show('packs');
+  $('packList').innerHTML = PACKS.map(p => `<button data-id="${p.id}"><span class="pack"><span class="ico">${p.icon}</span><span>${p.name}<br><small>${p.idx.length} categories</small></span></span><span><small>${packUnlocked(p) ? 'Play ▲' : '📺 Unlock'}</small></span></button>`).join('');
+  $('packList').querySelectorAll('button').forEach(b => b.onclick = () => {
+    const p = PACKS.find(x => x.id === b.dataset.id);
+    if (packUnlocked(p)) return startPack(p);
+    Ads.rewarded('unlock-pack', ok => { if (!ok) return; const u = store.get('unlocks', {}); u[p.id] = dayNum(); store.set('unlocks', u); toast(`${p.icon} ${p.name} unlocked for today`); startPack(p); });
+  });
 }
 
 function showHome() {
   show('home'); clearInterval(cdTimer);
-  const day = dayNum();
-  const rec = store.get('daily', null), st = store.get('stats', { played: 0, streak: 0, maxStreak: 0, best: 0, bestEndless: 0, lastDay: 0, legendary: 0 });
-  const doneToday = rec && rec.day === day;
-  $('doneBox').classList.toggle('hidden', !doneToday);
-  if (doneToday) $('doneBox').innerHTML = `Today you flew <b>${fmt(rec.score)} ft</b> ${rec.results.map(r => r.t).join('')}`;
-  $('dailyBtn').innerHTML = doneToday ? `📊 See today's results` : `☀️ Daily Flight #${day}`;
+  const day = dayNum(), rec = getDays()[day];
+  const st = store.get('stats', { played: 0, streak: 0, maxStreak: 0, best: 0, bestEndless: 0, lastDay: 0 });
+  $('doneBox').classList.toggle('hidden', !rec);
+  if (rec) $('doneBox').innerHTML = `Today you flew <b>${fmt(rec.score)} ft</b> ${rec.results.map(r => r.t).join('')}`;
+  $('dailyBtn').textContent = rec ? `📊 See today's results` : `☀️ Today's flight · #${day}`;
   const streak = st.lastDay >= day - 1 ? st.streak : 0;
   $('statsBox').innerHTML = `<div><b>${st.played}</b><small>Flights</small></div><div><b>${streak}🔥</b><small>Streak</small></div><div><b>${fmt(st.best)}</b><small>Best daily</small></div><div><b>${fmt(st.bestEndless)}</b><small>Best ∞</small></div>`;
   skyTarget = 0;
-  renderBanner('bannerHome');
 }
 
 // ---------- wiring ----------
 $('form').addEventListener('submit', e => { e.preventDefault(); submitGuess($('guess').value); });
 $('nextBtn').onclick = () => nextPrompt();
-$('dailyBtn').onclick = startDaily;
+$('dailyBtn').onclick = () => startDaily();
 $('endlessBtn').onclick = startEndless;
-$('resEndless').onclick = startEndless;
+$('keepBtn').onclick = startEndless;
+$('archiveBtn').onclick = showArchive; $('resArchive').onclick = showArchive;
+$('packsBtn').onclick = showPacks; $('resPacks').onclick = showPacks;
 $('resHome').onclick = showHome;
+async function copyText(text) {
+  try { await navigator.clipboard.writeText(text); toast('Result copied! Paste it anywhere 🐦'); }
+  catch (e) { toast('Could not copy'); }
+}
+$('copyBtn').onclick = () => copyText(shareText(lastRec));
 $('shareBtn').onclick = async () => {
   const text = shareText(lastRec);
-  try {
-    if (navigator.share && matchMedia('(pointer:coarse)').matches) await navigator.share({ text });
-    else { await navigator.clipboard.writeText(text); toast('Result copied! Paste it anywhere 🐦'); }
-  } catch (e) { if (e && e.name !== 'AbortError') toast('Could not copy'); }
+  if (navigator.share) { try { await navigator.share({ text }); } catch (e) {} }
+  else copyText(text);
 };
 addEventListener('keydown', e => {
   if (e.key === 'Enter' && G && G.phase === 'reveal' && document.activeElement !== $('guess')) { e.preventDefault(); nextPrompt(); }

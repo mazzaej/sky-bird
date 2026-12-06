@@ -28,12 +28,21 @@ You also get a speed bonus of up to +50, and a timeout scores ☁️ 0. As your 
 ## Adding a category
 Add a line to `data.js`: `{ p: 'Name a …', e: '🙂', a: 'answer/alias 12|other 3|rare' }`. The number is the rough % of people who'd give that answer; leave it off for very rare answers. Then run the tests.
 
-## Ads (making money)
-- **Rewarded:** "Watch an ad for +1 feather" when you run out in Endless.
-- **Interstitial:** before every 2nd Endless run after the first.
-- **Banners:** on the home and results screens only.
+## Modes and screens
+- **Daily flight:** the same 7 prompts for everyone, once a day, with a streak.
+- **Archive:** play any past daily. Archive flights don't change your streak.
+- **Themed packs:** 7 prompts from one theme. Nature is free; the rest unlock for the day with a rewarded ad.
+- **Endless ∞:** 3 feathers 🪶, and you lose one on each timeout.
+- **Results:** score out of 3,850, a curve showing how you compare, a flight log (higher = rarer), an altitude guide, Copy result / Share…, and Keep flying.
 
-To switch them on, host on your own domain, get approved for AdSense and H5 Games Ads, then set `AD_CLIENT` and `BANNER_SLOT` at the top of `index.html` (and in `arcade.html`). Put `ads.txt` (from `ads.txt.example`) at the site root. While `AD_CLIENT` is empty, a fake 3-second ad lets you test the flow.
+The comparison curve uses simulated players: answers are picked by popularity and players vary in skill. It needs real answer data to become a true percentile, and the page says so.
+
+## Ads (making money)
+- **Sticky bottom banner** on every screen. This is the main earner.
+- **Rewarded ads:** +1 feather in Endless, and unlocking a themed pack for the day.
+- **Interstitial:** before every 2nd Endless or pack run after the first.
+
+To switch them on, host on your own domain, get approved for AdSense and H5 Games Ads, then set `AD_CLIENT` and `BANNER_SLOT` at the top of `index.html` (and in `arcade.html`). Set `SOCIAL` to show a "Follow Sky Bird" card on the results page. Put `ads.txt` (from `ads.txt.example`) at the site root. While `AD_CLIENT` is empty, a fake 3-second ad lets you test the flow.
 
 ## Deploy
 It's a static site: Netlify Drop, Cloudflare Pages, GitHub Pages or Vercel all work.
