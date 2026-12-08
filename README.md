@@ -11,10 +11,10 @@ Then open http://localhost:8765.
 ## Files
 - `index.html`: the game (daily, endless, results, sharing, ads).
 - `match.js`: the answer matcher. It forgives case, accents, punctuation, "the/a/an", plurals, typos, swapped letters and doubled letters. A clear typo is fixed automatically ("brocolli" becomes Broccoli). A close or partial answer gets "Did you mean…?" buttons ("golden" offers Golden Retriever).
-- `data.js`: 86 categories and about 5,600 answers. Each answer has an estimated popularity, which sets its tier.
+- `data.js`: 208 categories and about 14,000 answers. Fun ones (movies, TV, music, games, history stars) are marked `f: 1`. Each answer has an estimated popularity, which sets its tier.
 - `arcade.html`: a bonus arcade game.
 - `test/match.test.js`: matcher tests. Run them with `node test/match.test.js`.
-- `test/schedule.test.js`: daily schedule check (flights #1–38 never change; no prompt repeats within 7 days). Run it with `node test/schedule.test.js`.
+- `test/schedule.test.js`: daily schedule check (flights #1–38 never change; no prompt comes back within about a month; 2–4 fun prompts a day). Run it with `node test/schedule.test.js`.
 
 ## Scoring
 | Tier | Popularity | Points |
@@ -27,10 +27,10 @@ Then open http://localhost:8765.
 You also get a speed bonus of up to +50, and a timeout scores ☁️ 0. As your score climbs, the sky darkens through these zones: Treetops, Low Clouds, Cloud Nine, Jet Stream, Edge of Space, Orbit, The Moon.
 
 ## Adding a category
-Add a line at the **end** of `data.js` (never insert in the middle: past flights are picked by position): `{ p: 'Name a …', e: '🙂', a: 'answer/alias 12|other 3|rare' }`. No apostrophes inside the quotes. The number is the rough % of people who'd give that answer; leave it off for very rare answers. Then run both tests.
+Add categories at the **end** of `data.js` (never insert in the middle or edit a live one's position: past flights are picked by position): `{ p: "Name a …", e: "🙂", f: 1, a: "answer/alias 12|other 3|rare" }`. Use `f: 1` only for fun ones. Changing a category's `f` later reshuffles every day from #39 on, including days already played, so leave it alone once live. The number is the rough % of people who'd give that answer; leave it off for very rare answers. A name that ends in a number needs an explicit number after it. Then add `{ from: <first new day>, n: <new total> }` to `VERSIONS` in `index.html` (from must be a day nobody has played yet) and run both tests. Each 7 new categories add about a day to the gap between repeats.
 
 ## Daily schedule
-Flights up to #38 used the original 32 categories and stay exactly as they were. From #39 on, each day takes the next categories from seeded shuffles of the full list and skips any used in the previous 6 days, so no prompt repeats within a week and every category comes up equally often.
+Flights up to #38 used the original 32 categories and stay exactly as they were. From #39 on, a category rests until most others have had a turn: with 208 categories, a prompt comes back after 27 days at the soonest and about 30 on average. Each day picks at random among the most rested categories, with 2 to 4 fun prompts. The pick is seeded by the day number, so everyone gets the same flight.
 
 ## Modes and screens
 - **Daily flight:** the same 7 prompts for everyone, once a day, with a streak.

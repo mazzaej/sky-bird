@@ -3,8 +3,9 @@ const cats = Object.fromEntries(C.map(c => [c.p, M.parseCategory(c)]));
 let fail = 0;
 // Every entry: no stray digit-only names, and every alias matches itself exactly.
 for (const c of Object.values(cats)) for (const e of c.entries) {
-  const OK_DIGIT = /^(7 |3 musketeers|100 grand|101 dalmatians|42nd street|500$|3ds|3do)/i;
-  if (/^\d/.test(e.name) && !OK_DIGIT.test(e.name)) { console.log('BAD NAME', c.p, e.name); fail++; }
+  // A name ending in a number needs an explicit pop, or the number is read as the pop.
+  if (e.pop > 40) { console.log('BAD POP', c.p, e.name, e.pop); fail++; }
+  if (!e.name.trim()) { console.log('EMPTY NAME', c.p); fail++; }
   for (const k of e.keys) { const r = M.match(c, k); if (r.kind !== 'exact' || r.entry !== e) { console.log('ALIAS', c.p, k, r.kind, r.entry && r.entry.name); fail++; } }
 }
 const T = (p, input, kind, name) => {

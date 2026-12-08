@@ -328,13 +328,16 @@ const BANDS = [
 const bandOf = s => BANDS.filter(b => s >= b[0]).pop();
 const zoneOf = s => { const b = bandOf(s); return b[1] + ' ' + b[2]; };
 const PACKS = [
-  { id: 'nature', icon: '🌿', name: 'Nature', free: true, cats: ['Name a bird', 'Name an ocean animal', 'Name a kind of tree', 'Name a flower', 'Name an insect', 'Name a dog breed', 'Name a dinosaur', 'Name a fruit', 'Name a vegetable', 'Name a cat breed', 'Name a horse breed', 'Name a fish', 'Name a member of the cat family', 'Name a farm animal', 'Name a berry', 'Name a nut'] },
-  { id: 'food', icon: '🍽️', name: 'Food & Kitchen', cats: ['Name a fruit', 'Name a vegetable', 'Name a pizza topping', 'Name a breakfast food', 'Name a cheese', 'Name a pasta shape', 'Name a spice or herb', 'Name a type of bread', 'Name a dessert', 'Name a candy', 'Name a Mexican dish', 'Name an Italian dish', 'Name a sandwich', 'Name a soup', 'Name a coffee drink', 'Name a soda or soft drink', 'Name a cocktail', 'Name a fast-food chain', 'Name a kitchen appliance'] },
-  { id: 'places', icon: '🌍', name: 'Places & Languages', cats: ['Name a US state', 'Name a country in Europe', 'Name a capital city in Europe', 'Name a language', 'Name a country in Asia', 'Name a country in Africa', 'Name a country in South America', 'Name a US state capital', 'Name a Canadian province or territory', 'Name a US national park', 'Name a river', 'Name an ocean or sea'] },
-  { id: 'brain', icon: '🧠', name: 'Science & History', cats: ['Name a chemical element', 'Name a planet or dwarf planet', 'Name a dinosaur', 'Name a Greek god or goddess', 'Name a US president', 'Name a part of the body', 'Name a gemstone', 'Name a Shakespeare play', 'Name a moon in our solar system', 'Name a constellation', 'Name a type of cloud', 'Name a type of weather', 'Name a rock or mineral', 'Name a bone in the human body', 'Name a famous painter', 'Name a classical composer', 'Name a famous scientist', 'Name a unit of measurement', 'Name a shape'] },
-  { id: 'fun', icon: '🎲', name: 'Fun & Games', cats: ['Name a board game', 'Name a card game', 'Name a musical instrument', 'Name a color', 'Name a zodiac sign', 'Name a car brand', 'Name a word from the NATO phonetic alphabet', 'Name a mythological creature', 'Name a tool in a toolbox', 'Name a piece of furniture', 'Name an item of clothing'] },
-  { id: 'pop', icon: '🎬', name: 'Pop Culture', cats: ['Name a Pixar movie', 'Name a Disney animated movie', 'Name a superhero', 'Name a Star Wars character', 'Name a Harry Potter character', 'Name a Broadway musical', 'Name a video game console'] },
-  { id: 'sports', icon: '🏈', name: 'Sports', cats: ['Name an NFL team', 'Name an NBA team', 'Name an MLB team', 'Name an Olympic sport', 'Name a sport played with a ball', 'Name a horse breed', 'Name a card game'] }
+  { id: 'nature', icon: '🌿', name: 'Nature', free: true, cats: ['Name a bird', 'Name an ocean animal', 'Name a kind of tree', 'Name a flower', 'Name an insect', 'Name a dog breed', 'Name a dinosaur', 'Name a fruit', 'Name a vegetable', 'Name a cat breed', 'Name a horse breed', 'Name a fish', 'Name a member of the cat family', 'Name a farm animal', 'Name a berry', 'Name a nut', 'Name a mammal', 'Name a reptile', 'Name an amphibian', 'Name an endangered animal', 'Name a nocturnal animal', 'Name an animal that lives in Australia', 'Name a baby animal'] },
+  { id: 'food', icon: '🍽️', name: 'Food & Kitchen', cats: ['Name a fruit', 'Name a vegetable', 'Name a pizza topping', 'Name a breakfast food', 'Name a cheese', 'Name a pasta shape', 'Name a spice or herb', 'Name a type of bread', 'Name a dessert', 'Name a candy', 'Name a Mexican dish', 'Name an Italian dish', 'Name a sandwich', 'Name a soup', 'Name a coffee drink', 'Name a soda or soft drink', 'Name a cocktail', 'Name a fast-food chain', 'Name a kitchen appliance', 'Name a breakfast cereal', 'Name a snack food', 'Name an ice cream flavor', 'Name a kind of tea', 'Name a condiment', 'Name a kind of sushi', 'Name a Chinese takeout dish', 'Name a pastry'] },
+  { id: 'places', icon: '🌍', name: 'Places & Languages', cats: ['Name a US state', 'Name a country in Europe', 'Name a capital city in Europe', 'Name a language', 'Name a country in Asia', 'Name a country in Africa', 'Name a country in South America', 'Name a US state capital', 'Name a Canadian province or territory', 'Name a US national park', 'Name a river', 'Name an ocean or sea', 'Name a famous landmark', 'Name a mountain', 'Name a desert', 'Name an island', 'Name a US city', 'Name an airline', 'Name a currency'] },
+  { id: 'brain', icon: '🧠', name: 'Science & History', cats: ['Name a chemical element', 'Name a planet or dwarf planet', 'Name a dinosaur', 'Name a Greek god or goddess', 'Name a US president', 'Name a part of the body', 'Name a gemstone', 'Name a Shakespeare play', 'Name a moon in our solar system', 'Name a constellation', 'Name a type of cloud', 'Name a type of weather', 'Name a rock or mineral', 'Name a bone in the human body', 'Name a famous painter', 'Name a classical composer', 'Name a famous scientist', 'Name a unit of measurement', 'Name a shape', 'Name an organ in the human body', 'Name a vitamin or mineral', 'Name a NASA mission or spacecraft', 'Name an astronaut', 'Name a source of energy', 'Name a natural disaster', 'Name a volcano', 'Name a programming language', 'Name a branch of science', 'Name a gas', 'Name a muscle', 'Name a Greek letter'] },
+  { id: 'fun', icon: '🎲', name: 'Fun & Games', cats: ['Name a board game', 'Name a card game', 'Name a musical instrument', 'Name a color', 'Name a zodiac sign', 'Name a car brand', 'Name a word from the NATO phonetic alphabet', 'Name a mythological creature', 'Name a tool in a toolbox', 'Name a piece of furniture', 'Name an item of clothing', 'Name a classic toy', 'Name a phobia (or what people fear)', 'Name a holiday', 'Name a Halloween costume', 'Name a hairstyle', 'Name a shoe brand', 'Name a fashion designer or label', 'Name a magazine', 'Name a sports car', 'Name a Monopoly property or space', 'Name a dance', 'Name a yoga pose'] },
+  { id: 'pop', icon: '🌟', name: 'Pop Culture', cats: ['Name a Pixar movie', 'Name a Disney animated movie', 'Name a superhero', 'Name a Star Wars character', 'Name a Harry Potter character', 'Name a Broadway musical', 'Name a video game console', 'Name a cartoon character', 'Name a Muppet or Sesame Street character', 'Name a Disney princess', 'Name a Disney villain', 'Name a movie monster', 'Name a Toy Story character', 'Name a Pok\u00e9mon', 'Name a Mario character', 'Name a video game', 'Name a social media app', 'Name a tech company', 'Name a fictional detective', 'Name a fairy tale', 'Name a nursery rhyme', 'Name a Dr. Seuss book', 'Name a famous novel', 'Name a Roald Dahl book', 'Name a famous painting', 'Name a Harry Potter spell', 'Name a famous dog', 'Name a famous cat', 'Name a Looney Tunes character', 'Name a brand mascot'] },
+  { id: 'sports', icon: '🏈', name: 'Sports', cats: ['Name an NFL team', 'Name an NBA team', 'Name an MLB team', 'Name an Olympic sport', 'Name a sport played with a ball', 'Name a horse breed', 'Name a card game', 'Name a famous basketball player', 'Name a famous soccer player', 'Name a famous tennis player', 'Name a famous boxer', 'Name a martial art'] },
+  { id: 'movies', icon: '🎬', name: 'Movies & TV', cats: ['Name a Marvel movie', 'Name a James Bond movie', 'Name a Tom Hanks movie', 'Name a Best Picture Oscar winner', 'Name a horror movie', 'Name a Christmas movie', 'Name a sitcom', 'Name a Friends character', 'Name a Simpsons character', 'Name a Seinfeld character', 'Name a character from The Office', 'Name a Game of Thrones character', 'Name a reality TV show', 'Name a Batman villain', 'Name a Lord of the Rings character', 'Name a Steven Spielberg movie', 'Name an animated TV show', 'Name a talk show host', 'Name a Star Trek character', 'Name a Netflix original series', 'Name a TV game show'] },
+  { id: 'music', icon: '🎵', name: 'Music', cats: ['Name a Beatles song', 'Name a Taylor Swift song', 'Name a boy band', 'Name a rock band', 'Name a rapper', 'Name a Michael Jackson song', 'Name a Queen song', 'Name an ABBA song', 'Name a Christmas song', 'Name a singer known by one name', 'Name a music genre', 'Name a famous guitarist'] },
+  { id: 'history', icon: '📜', name: 'History', cats: ['Name a Roman emperor', 'Name a British king or queen', 'Name a famous explorer', 'Name an ancient civilization', 'Name a war', 'Name an Egyptian pharaoh', 'Name an invention', 'Name a US first lady', 'Name a Founding Father', 'Name a famous queen', 'Name a Wonder of the World', 'Name a famous ship', 'Name an empire', 'Name a famous battle', 'Name a philosopher', 'Name a US president', 'Name a Shakespeare play', 'Name a Greek god or goddess'] }
 ].map(p => ({ ...p, idx: p.cats.map(catIdx).filter(i => i >= 0) }));
 
 // ---------- challenge links (no login: everything lives in the URL) ----------
@@ -377,26 +380,48 @@ function dayNum(d = new Date()) { const a = new Date(d.getFullYear(), d.getMonth
 function dateOf(n) { const d = new Date(LAUNCH); d.setDate(d.getDate() + n - 1); return d; }
 function rng(seed) { return () => { seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 function shuffle(a, r) { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
-// Daily prompts. Flights before #39 used the first 32 categories; keep them exactly as they were.
-// From #39 on, no category repeats within any 7 days: walk seeded shuffles of every category and
-// skip (and retry tomorrow) any category used in the previous 6 days.
-const V2 = 39, LEGACY_CATS = 32, SCHED = { day: V2 - 1, wait: [], stream: [], cycle: 0 };
+// Daily prompts. Flights #1-38 keep the picks they were played with.
+// From #39 on, a category rests until most others have had a turn (about a month with 208),
+// then comes back at random among the most rested. Each day has 2 to 4 fun prompts.
+// Adding categories: append them to data.js, then add { from: <first new day>, n: <new total> }
+// to VERSIONS. Never edit an entry that's already live: that would change days already played.
+const V2 = 39, LEGACY_CATS = 32, FUN_MIN = 2, FUN_MAX = 4;
+const VERSIONS = [{ from: V2, n: 208 }];
+const SCHED = { day: 0, last: [], days: {} };
 function legacyCats(n) { return shuffle([...Array(LEGACY_CATS).keys()], rng(n * 9973 + 17)).slice(0, N); }
+function schedInfo(d) {
+  const P = Math.min(CATS.length, VERSIONS.filter(v => v.from <= d).pop().n);
+  return { P, G: Math.max(6, Math.floor((P - 3 * N) / N)) };
+}
 function dailyCats(n) {
   if (n < V2) return legacyCats(n);
+  if (!SCHED.day) { for (let d = 1; d < V2; d++) legacyCats(d).forEach(i => { SCHED.last[i] = d; }); SCHED.day = V2 - 1; }
   while (SCHED.day < n) {
-    const d = ++SCHED.day, recent = new Set();
-    for (let k = 1; k <= 6; k++) if (d - k >= 1) dailyCats(d - k).forEach(i => recent.add(i));
-    const pick = [], still = [];
-    const take = i => { if (pick.length < N && !recent.has(i) && !pick.includes(i)) pick.push(i); else still.push(i); };
-    SCHED.wait.forEach(take);
-    while (pick.length < N) {
-      if (!SCHED.stream.length) SCHED.stream = shuffle([...CATS.keys()], rng(SCHED.cycle++ * 7919 + 1234));
-      take(SCHED.stream.shift());
-    }
-    SCHED.wait = still; SCHED[d] = pick;
+    const d = ++SCHED.day, { P, G } = schedInfo(d), r = rng(d * 7919 + 1234);
+    const age = i => (SCHED.last[i] ? d - SCHED.last[i] : G + 30);
+    const all = [...Array(P).keys()];
+    let pool = all.filter(i => age(i) > G);
+    if (pool.length < N) pool = all.sort((x, y) => age(y) - age(x) || x - y).slice(0, N);
+    const pick = [];
+    const draw = (cands, k) => {
+      cands = cands.filter(i => !pick.includes(i));
+      while (k-- > 0 && cands.length) {
+        const w = cands.map(i => Math.max(1, age(i) - G) ** 2), tot = w.reduce((s, x) => s + x, 0);
+        let x = r() * tot, j = 0;
+        while (j < cands.length - 1 && (x -= w[j]) >= 0) j++;
+        pick.push(cands.splice(j, 1)[0]);
+      }
+    };
+    const isFun = i => !!SKY_CATEGORIES[i].f;
+    draw(pool.filter(isFun), FUN_MIN + Math.floor(r() * (FUN_MAX - FUN_MIN + 1)));
+    draw(pool.filter(i => !isFun(i)), N - pick.length);
+    draw(pool, N - pick.length);
+    draw(all, N - pick.length);
+    const day = shuffle(pick, r);
+    day.forEach(i => { SCHED.last[i] = d; });
+    SCHED.days[d] = day;
   }
-  return SCHED[n].slice();
+  return SCHED.days[n].slice();
 }
 
 // ---------- simulated players (stand-in until real answer data) ----------
