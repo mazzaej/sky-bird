@@ -3,19 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Sky Bird — the daily rare-answer game</title>
-<meta name="description" content="Sky Bird: 7 prompts a day. Name the rarest answer you can. Rarer answers fly higher. Typos are fine — we know what you meant.">
-<meta property="og:title" content="Sky Bird">
-<meta property="og:description" content="Name the rarest answer. Fly the highest. A new flight every day.">
+<title>Long Shot — daily trivia golf</title>
+<meta name="description" content="Long Shot: 7 holes a day. Name the rarest answer you can: rare answers make birdies, eagles and holes in one. Typos are fine — we know what you meant.">
+<meta property="og:title" content="Long Shot ⛳">
+<meta property="og:description" content="Daily trivia golf. Rare answers go low. Can you break par?">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://mazzaej.github.io/sky-bird/">
 <meta name="twitter:card" content="summary">
-<meta name="theme-color" content="#4fb3ff">
+<meta name="theme-color" content="#2e9e5b">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Sky Bird">
+<meta name="apple-mobile-web-app-title" content="Long Shot">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script>
@@ -27,8 +27,7 @@
 const AD_CLIENT = '';
 const BANNER_SLOT = '';
 const SOCIAL = { network: 'Instagram', handle: '', url: '' };
-/* SITE_URL: the public address once hosted, e.g. 'https://skybird.example/'. Used in shared links
-   and for og:image. Empty = whatever address the page is opened from. */
+/* SITE_URL: the public address, used in shared links. Empty = whatever address the page is opened from. */
 const SITE_URL = 'https://mazzaej.github.io/sky-bird/';
 window.adsbygoogle = window.adsbygoogle || [];
 if (AD_CLIENT) {
@@ -45,19 +44,19 @@ if (AD_CLIENT) adConfig({ preloadAdBreaks: 'on', sound: 'off' });
 <script src="match.js"></script>
 <script src="data.js"></script>
 <style>
-  :root { --ink:#16324f; --muted:#5b7290; --accent:#ff7a3d; --accent-d:#c94f1c; --blue:#2f8cff; --blue-d:#1d5fb3; --green:#25b86a; --green-d:#17824a; --card:rgba(255,255,255,.95); --line:#dcebfa; --soft:#eef6ff; }
+  :root { --ink:#17382a; --muted:#587062; --accent:#2e9e5b; --accent-d:#1d6e3d; --blue:#1f5fa8; --blue-d:#143f73; --green:#f0a020; --green-d:#b8760c; --red:#e5484d; --card:rgba(255,255,255,.96); --line:#d7eadd; --soft:#eef7f1; }
   * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
   html,body { margin:0; min-height:100%; }
-  body { font-family:'Fredoka',system-ui,sans-serif; color:var(--ink); background:#7cc6ff; display:flex; flex-direction:column; align-items:center; padding:14px 16px 96px; min-height:100vh; }
+  body { font-family:'Fredoka',system-ui,sans-serif; color:var(--ink); background:#6cc063; display:flex; flex-direction:column; align-items:center; padding:14px 16px 96px; min-height:100vh; }
   #sky { position:fixed; inset:0; z-index:-1; pointer-events:none; }
   .screen { width:min(520px,100%); display:flex; flex-direction:column; gap:12px; }
   .hidden { display:none !important; }
-  .card { background:var(--card); border-radius:22px; padding:20px; box-shadow:0 18px 50px rgba(0,30,80,.22); }
+  .card { background:var(--card); border-radius:22px; padding:20px; box-shadow:0 18px 50px rgba(0,40,15,.25); }
   h1 { margin:0; font-size:56px; line-height:1; text-align:center; color:var(--accent); text-shadow:0 4px 0 var(--accent-d); letter-spacing:-1px; }
-  h1 span { color:var(--blue); text-shadow:0 4px 0 var(--blue-d); }
+  h1 span { color:var(--red); text-shadow:0 4px 0 #a8282d; }
   h2 { margin:0 0 10px; font-size:22px; }
-  .logo { font-size:54px; text-align:center; animation:bob 2.4s ease-in-out infinite; }
-  @keyframes bob { 50% { transform:translateY(-8px) rotate(-6deg); } }
+  .logo { font-size:54px; text-align:center; animation:bob 2.4s ease-in-out infinite; transform-origin:50% 100%; }
+  @keyframes bob { 50% { transform:rotate(-7deg); } }
   .tag { text-align:center; margin:8px 0 16px; font-weight:500; color:var(--muted); }
   button { font:inherit; cursor:pointer; border:0; color:inherit; }
   .big { width:100%; padding:14px; font-size:21px; font-weight:700; color:#fff; border-radius:16px; background:var(--accent); box-shadow:0 5px 0 var(--accent-d); transition:transform .08s; }
@@ -68,30 +67,31 @@ if (AD_CLIENT) adConfig({ preloadAdBreaks: 'on', sound: 'off' });
   .stack > * + * { margin-top:12px; }
   .row { display:flex; gap:10px; } .row > * { flex:1; } .row .big { font-size:17px; padding:12px 8px; }
   .how { margin-top:16px; background:var(--soft); border-radius:14px; padding:12px 14px; font-size:15px; line-height:1.55; }
-  .tiers { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin-top:8px; text-align:center; font-size:13px; }
-  .tiers div { background:#fff; border-radius:10px; padding:6px 2px; } .tiers b { display:block; font-size:20px; }
+  .tiers { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin-top:8px; text-align:center; font-size:12.5px; line-height:1.3; }
+  .tiers div { background:#fff; border-radius:10px; padding:6px 2px; } .tiers b { display:block; font-size:20px; } .tiers small { color:var(--muted); }
   .stats { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-top:14px; text-align:center; }
   .stats div { background:var(--soft); border-radius:12px; padding:8px 4px; } .stats b { display:block; font-size:21px; } .stats small { color:var(--muted); font-size:12px; }
   .done { text-align:center; background:var(--soft); border-radius:14px; padding:10px; }
-  .iconbtn { width:40px; height:40px; border-radius:12px; background:rgba(255,255,255,.8); font-size:19px; flex:none; }
+  .iconbtn { width:40px; height:40px; border-radius:12px; background:rgba(255,255,255,.85); font-size:19px; flex:none; }
   /* play HUD */
   .hud { display:flex; align-items:stretch; gap:8px; }
-  .pill { background:rgba(255,255,255,.88); border-radius:14px; padding:6px 12px; min-width:92px; }
+  .pill { background:rgba(255,255,255,.9); border-radius:14px; padding:6px 12px; min-width:92px; }
   .pill small { display:block; font-size:11px; font-weight:600; letter-spacing:1.5px; color:var(--muted); text-transform:uppercase; }
-  .pill b { font-size:22px; }
-  .prog { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; color:#fff; font-size:13px; font-weight:600; text-shadow:0 1px 0 rgba(0,0,0,.25); }
-  .squares { display:flex; gap:4px; } .sq { width:18px; height:18px; border-radius:6px; background:rgba(255,255,255,.35); font-size:11px; display:flex; align-items:center; justify-content:center; }
-  .sq.cur { background:#fff; box-shadow:0 0 0 2px var(--accent); }
-  .sq.t-Common { background:#fff3b0; } .sq.t-Solid { background:#bfe0ff; } .sq.t-Rare { background:#b7f0c8; } .sq.t-Legendary { background:#ffc9a8; } .sq.t-Missed { background:#d6dbe3; }
-  .prompt { text-align:center; }
+  .pill b { font-size:22px; } .pill b.under { color:var(--red); }
+  .prog { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; color:#fff; font-size:13px; font-weight:600; text-shadow:0 1px 0 rgba(0,0,0,.3); background:rgba(23,56,42,.55); border-radius:14px; padding:6px 4px; }
+  .squares { display:flex; gap:4px; } .sq { width:20px; height:20px; border-radius:6px; background:rgba(255,255,255,.35); font-size:11px; display:flex; align-items:center; justify-content:center; color:#fff; }
+  .sq.cur { background:#fff; color:var(--ink); box-shadow:0 0 0 2px var(--red); }
+  .sq.t-ace { background:#ffe27a; } .sq.t-eag { background:#e4d3ff; } .sq.t-bir { background:#c9e6ff; } .sq.t-par { background:#c9f2d2; } .sq.t-bog { background:#f3dcc0; } .sq.t-dbl { background:#ffd2c7; } .sq.t-tri { background:#bfe0ff; }
+  .prompt { text-align:center; position:relative; }
   .plabel { font-size:13px; font-weight:600; letter-spacing:2px; color:var(--accent); text-transform:uppercase; }
   .pemoji { font-size:46px; margin-top:4px; } .ptext { font-size:29px; font-weight:700; line-height:1.15; margin:4px 0 6px; }
   .phint { font-size:14px; color:var(--muted); }
   .inputrow { display:flex; align-items:center; gap:10px; margin-top:16px; }
+  #form.ghost { position:absolute; left:0; top:0; width:1px; height:1px; margin:0; opacity:0; overflow:hidden; pointer-events:none; }
   .ring { position:relative; width:58px; height:58px; flex:none; }
   .ring svg { transform:rotate(-90deg); } .ring span { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-size:20px; font-weight:700; }
   .inputrow input { flex:1; min-width:0; font:inherit; font-size:20px; padding:13px 14px; border:3px solid var(--line); border-radius:14px; outline:none; color:var(--ink); }
-  .inputrow input:focus { border-color:var(--blue); }
+  .inputrow input:focus { border-color:var(--accent); }
   .inputrow .go { padding:0 16px; height:54px; font-size:19px; font-weight:700; color:#fff; background:var(--accent); border-radius:14px; box-shadow:0 4px 0 var(--accent-d); }
   .shake { animation:shake .35s; } @keyframes shake { 20%,60% { transform:translateX(-7px); } 40%,80% { transform:translateX(7px); } }
   .fb { min-height:24px; margin-top:10px; font-weight:500; color:var(--muted); } .fb.bad { color:#d9363e; }
@@ -99,36 +99,57 @@ if (AD_CLIENT) adConfig({ preloadAdBreaks: 'on', sound: 'off' });
   .sugg button { background:#fff3d6; border:2px solid #ffc93c; border-radius:12px; padding:8px 14px; font-size:17px; font-weight:600; }
   .sugg button.no { background:var(--soft); border-color:var(--line); font-weight:500; }
   .wrong { font-size:13px; color:var(--muted); margin-top:4px; min-height:18px; }
-  /* reveal */
-  .rbird { font-size:72px; line-height:1; animation:pop .5s cubic-bezier(.2,1.6,.4,1); } @keyframes pop { from { transform:scale(.2) translateY(30px); opacity:0; } }
-  .rtier { font-size:34px; font-weight:700; letter-spacing:3px; text-transform:uppercase; margin-top:6px; }
+  /* reveal: the shot */
+  .rq { font-size:15px; font-weight:600; color:var(--muted); margin-bottom:8px; }
+  .hole { display:block; width:100%; height:auto; border-radius:16px; background:#5fae55; box-shadow:inset 0 0 0 1px rgba(0,0,0,.06); }
+  .pending { visibility:hidden; }
+  .rtier { font-size:32px; font-weight:700; letter-spacing:1px; text-transform:uppercase; margin-top:10px; animation:pop .45s cubic-bezier(.2,1.6,.4,1); }
+  #rInfo.pending .rtier { animation:none; }
+  @keyframes pop { from { transform:scale(.3); opacity:0; } }
   .rans { font-size:22px; font-weight:600; margin-top:2px; }
-  .rpts { font-size:20px; font-weight:700; margin-top:6px; color:var(--green-d); }
+  .rpts { font-size:17px; font-weight:700; margin-top:6px; color:var(--accent-d); }
   .rline { color:var(--muted); margin-top:4px; } .corr { font-size:14px; color:var(--muted); margin-top:4px; }
-  .c-Common { color:#c79a00; } .c-Solid { color:var(--blue-d); } .c-Rare { color:#159a52; } .c-Legendary { color:#e0561a; } .c-Missed { color:var(--muted); }
-  .bars { margin:14px 0 4px; text-align:left; }
+  #nextBtn { margin-top:12px; }
+  .paused { font-size:13px; color:var(--muted); min-height:18px; margin-top:6px; }
+  .c-ace { color:#c99400; } .c-eag { color:#7b3fc4; } .c-bir { color:#1f7fc8; } .c-par { color:var(--accent-d); } .c-bog { color:#a8661a; } .c-dbl { color:#d9533e; } .c-tri { color:#c22f3a; }
+  .bars { margin:12px 0 4px; text-align:left; }
   .bar { position:relative; background:var(--soft); border-radius:10px; margin:6px 0; height:30px; overflow:hidden; }
-  .bar i { position:absolute; inset:0 auto 0 0; background:#cfe3f7; border-radius:10px; }
-  .bar.you i { background:#ffd7b0; } .bar.you { outline:2px solid var(--accent); }
+  .bar i { position:absolute; inset:0 auto 0 0; background:#cfe9d6; border-radius:10px; }
+  .bar.you i { background:#ffd7b0; } .bar.you { outline:2px solid var(--green); }
   .bar span { position:relative; display:flex; justify-content:space-between; padding:0 10px; line-height:30px; font-size:15px; font-weight:500; }
   .note { font-size:11px; color:var(--muted); text-align:right; }
-  .rare { font-size:14px; color:var(--muted); margin:8px 0 12px; }
+  .rare { font-size:14px; color:var(--muted); margin:8px 0 4px; }
   /* results */
   .reshead { display:flex; justify-content:space-between; align-items:baseline; font-weight:600; color:var(--muted); font-size:14px; letter-spacing:1px; text-transform:uppercase; }
-  .score { font-size:64px; font-weight:700; line-height:1; color:var(--accent); margin-top:6px; } .score small { font-size:20px; color:var(--muted); font-weight:500; }
-  .zoneName { font-size:18px; font-weight:600; margin-top:4px; }
+  .score { font-size:72px; font-weight:700; line-height:1; color:var(--accent-d); margin-top:6px; } .score small { font-size:22px; color:var(--muted); font-weight:500; }
+  .score.under { color:var(--red); } .score.over { color:var(--ink); }
+  .zoneName { font-size:18px; font-weight:600; margin-top:6px; }
+  .ptsline { color:var(--muted); font-weight:500; margin-top:2px; }
   .pct { font-weight:700; color:var(--blue-d); margin:2px 0 4px; } .pctnote { font-size:12px; color:var(--muted); }
   .sect { font-size:13px; font-weight:700; letter-spacing:2px; color:var(--muted); text-transform:uppercase; margin:16px 0 6px; }
   svg text { font-family:Fredoka, sans-serif; }
-  .guide div { display:grid; grid-template-columns:32px 92px 1fr; gap:6px; align-items:center; padding:8px 6px; border-bottom:1px solid var(--line); font-size:14.5px; border-radius:10px; }
-  .guide div.me { background:#fff1e6; outline:2px solid var(--accent); font-weight:600; }
+  table.sc { width:100%; border-collapse:collapse; text-align:center; font-size:14px; margin-bottom:8px; table-layout:fixed; }
+  .sc th, .sc td { border:1px solid var(--line); padding:5px 0; }
+  .sc th { background:var(--accent); color:#fff; font-size:12px; font-weight:600; border-color:var(--accent-d); }
+  .sc td:first-child, .sc th:first-child { width:44px; font-size:12px; font-weight:600; color:var(--muted); }
+  .sc th:first-child { color:#fff; } .sc tr:nth-child(2) td { color:var(--muted); background:#f7fbf8; }
+  .s { display:inline-flex; width:24px; height:24px; align-items:center; justify-content:center; font-weight:700; font-size:14px; }
+  .s.bir { border:2px solid #1f7fc8; border-radius:50%; }
+  .s.eag { border:2px solid #7b3fc4; border-radius:50%; box-shadow:0 0 0 2px #fff, 0 0 0 4px #7b3fc4; }
+  .s.ace { background:#f2c200; color:#fff; border-radius:50%; box-shadow:0 0 0 2px #fff, 0 0 0 4px #f2c200; }
+  .s.bog { border:2px solid #a8661a; }
+  .s.dbl { border:2px solid #d9533e; box-shadow:0 0 0 2px #fff, 0 0 0 4px #d9533e; }
+  .s.tri { background:#c22f3a; color:#fff; }
+  .sclegend { display:flex; flex-wrap:wrap; gap:6px 12px; justify-content:center; font-size:12px; color:var(--muted); margin-top:4px; }
+  .sclegend .s { transform:scale(.8); }
+  .guide div { display:grid; grid-template-columns:32px 108px 1fr; gap:6px; align-items:center; padding:8px 6px; border-bottom:1px solid var(--line); font-size:14.5px; border-radius:10px; }
+  .guide div.me { background:#fff4dc; outline:2px solid var(--green); font-weight:600; }
   .guide b { font-size:14px; }
   .alist div { display:flex; justify-content:space-between; gap:8px; padding:6px 0; border-bottom:1px solid var(--line); font-size:15px; }
   .alist span:last-child { font-weight:600; text-align:right; }
-  .emojis { font-size:28px; letter-spacing:3px; margin:6px 0; word-break:break-all; }
   .countdown { text-align:center; color:var(--muted); font-weight:500; }
-  .social { background:linear-gradient(135deg,#fff,#eef6ff); }
-  .chal { text-align:center; background:linear-gradient(135deg,#fff,#eafff2); outline:3px solid var(--green); }
+  .social { background:linear-gradient(135deg,#fff,#eef7f1); }
+  .chal { text-align:center; background:linear-gradient(135deg,#fff,#fff6e0); outline:3px solid var(--green); }
   .vs { margin-top:10px; padding:10px 12px; border-radius:14px; background:#eafff2; font-weight:600; font-size:17px; }
   .vs.lost { background:#fff1e6; }
   /* archive / packs */
@@ -137,13 +158,13 @@ if (AD_CLIENT) adConfig({ preloadAdBreaks: 'on', sound: 'off' });
   .pack { display:flex; gap:12px; align-items:center; }
   .pack .ico { font-size:34px; }
   /* misc */
-  #stickyAd { position:fixed; left:0; right:0; bottom:0; height:76px; display:flex; align-items:center; justify-content:center; background:rgba(255,255,255,.92); box-shadow:0 -4px 20px rgba(0,30,80,.15); z-index:30; padding:6px 10px env(safe-area-inset-bottom); }
+  #stickyAd { position:fixed; left:0; right:0; bottom:0; height:76px; display:flex; align-items:center; justify-content:center; background:rgba(255,255,255,.92); box-shadow:0 -4px 20px rgba(0,40,15,.15); z-index:30; padding:6px 10px env(safe-area-inset-bottom); }
   #stickyAd.dev { color:var(--muted); font-size:13px; }
-  .modal { position:fixed; inset:0; background:rgba(10,30,60,.55); display:flex; align-items:center; justify-content:center; padding:16px; z-index:40; }
+  .modal { position:fixed; inset:0; background:rgba(10,40,20,.55); display:flex; align-items:center; justify-content:center; padding:16px; z-index:40; }
   .modal .card { width:min(400px,100%); text-align:center; }
   #fakeAd { position:fixed; inset:0; background:#111; color:#fff; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; font-size:22px; z-index:50; }
   #toast { position:fixed; left:50%; top:18px; transform:translateX(-50%); background:rgba(0,0,0,.8); color:#fff; padding:10px 18px; border-radius:12px; z-index:60; font-weight:500; }
-  @media (max-width:420px) { h1 { font-size:48px; } .ptext { font-size:25px; } .pill { min-width:78px; padding:6px 9px; } .pill b { font-size:19px; } .sq { width:15px; height:15px; } .score { font-size:54px; } }
+  @media (max-width:420px) { h1 { font-size:48px; } .ptext { font-size:25px; } .pill { min-width:74px; padding:6px 9px; } .pill b { font-size:19px; } .sq { width:16px; height:16px; font-size:9px; } .score { font-size:60px; } .rtier { font-size:27px; } .card { padding:16px; } }
 </style>
 </head>
 <body>
@@ -153,69 +174,77 @@ if (AD_CLIENT) adConfig({ preloadAdBreaks: 'on', sound: 'off' });
 <div id="home" class="screen">
   <div style="display:flex;justify-content:flex-end"><button class="iconbtn muteBtn" title="Sound">🔊</button></div>
   <div class="card chal hidden" id="chalCard">
-    <div style="font-size:40px">🏁</div>
+    <div style="font-size:40px">🏌️</div>
     <h2 style="margin:4px 0 6px">You've been challenged!</h2>
     <div id="chalText" style="font-size:18px"></div>
-    <button class="big green" id="chalBtn" style="margin-top:14px">▲ Take the challenge</button>
+    <button class="big green" id="chalBtn" style="margin-top:14px">⛳ Take the challenge</button>
   </div>
   <div class="card">
-    <div class="logo">🐦</div>
-    <h1>Sky <span>Bird</span></h1>
-    <div class="tag">7 prompts. 25 seconds each. Rarer answers fly higher.</div>
+    <div class="logo">⛳</div>
+    <h1>Long <span>Shot</span></h1>
+    <div class="tag">Daily trivia golf. 7 holes, 20 seconds a shot.<br>Rare answers go low.</div>
     <div class="stack">
       <div id="doneBox" class="done hidden"></div>
       <button class="big" id="dailyBtn"></button>
-      <button class="big blue" id="endlessBtn">∞ Endless Flight</button>
+      <button class="big blue" id="endlessBtn">∞ Endless Round</button>
       <div class="row">
         <button class="big ghost" id="archiveBtn">🗓️ Archive</button>
         <button class="big ghost" id="packsBtn">🎒 Themed packs</button>
       </div>
     </div>
     <div class="how">
-      <b>How to play:</b> type any answer that fits the prompt. Wrong guesses only cost time. Typos are fine: we'll work out what you meant.
+      <b>How to play:</b> every prompt is a par 4. Type any answer that fits. The fewer people who'd say it, the better your shot. Wrong guesses only cost time, and typos are fine.
       <div class="tiers">
-        <div><b>🐤</b>Common<br>+50</div><div><b>🐦</b>Solid<br>+150</div><div><b>🦜</b>Rare<br>+300</div><div><b>🦅</b>Legendary<br>+500</div>
+        <div><b>🏆</b>Hole in one<br><small>under 0.1%</small></div><div><b>🦅</b>Eagle<br><small>under 0.5%</small></div><div><b>🐦</b>Birdie<br><small>under 2%</small></div><div><b>⛳</b>Par<br><small>2–6%</small></div>
+        <div><b>🌲</b>Bogey<br><small>6–15%</small></div><div><b>🏖️</b>Double bogey<br><small>15% or more</small></div><div><b>💦</b>Triple bogey<br><small>no answer</small></div><div><b>🏁</b>Break par<br><small>under 28</small></div>
       </div>
-      <div style="margin-top:8px">Answer fast for up to +50 speed bonus. Endless gives you 3 feathers 🪶; a timeout costs one.</div>
+      <div style="margin-top:8px">% = share of players who'd say it. You also earn points (up to 500 a hole, plus 50 for speed) to settle ties. Endless gives you 3 balls ⚪; a ball in the water costs one.</div>
     </div>
     <div class="stats" id="statsBox"></div>
-    <a href="arcade.html" style="display:block;text-align:center;margin-top:14px;color:var(--blue-d);font-weight:600;text-decoration:none">🎮 Bonus game: Sky Bird Arcade</a>
   </div>
 </div>
 
 <!-- PLAY -->
 <div id="play" class="screen hidden">
   <div class="hud">
-    <div class="pill"><small>Altitude</small><b id="altLbl">0 ft</b></div>
+    <div class="pill"><small>To par</small><b id="altLbl">E</b></div>
     <div class="prog"><div class="squares" id="squares"></div><div id="progLbl"></div></div>
     <div class="pill" style="text-align:right"><small id="rightLbl">Mode</small><b id="rightVal"></b></div>
   </div>
   <div class="card prompt">
-    <div id="answerArea">
+    <div id="promptHead">
       <div class="plabel" id="pLabel"></div>
       <div class="pemoji" id="pEmoji"></div>
       <div class="ptext" id="pText"></div>
-      <div class="phint">▲ rarer answers fly higher ▲</div>
-      <form class="inputrow" id="form" autocomplete="off">
-        <div class="ring"><svg width="58" height="58"><circle cx="29" cy="29" r="25" fill="none" stroke="#eef6ff" stroke-width="6"/><circle id="ringArc" cx="29" cy="29" r="25" fill="none" stroke="#2f8cff" stroke-width="6" stroke-linecap="round" stroke-dasharray="157.1" stroke-dashoffset="0"/></svg><span id="tSec">25</span></div>
-        <input id="guess" placeholder="Type one answer…" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="go">
-        <button class="go" type="submit">Fly</button>
-      </form>
+      <div class="phint">⛳ the rarer the answer, the lower your score</div>
+    </div>
+    <div id="reveal" class="hidden">
+      <div class="rq" id="rQ"></div>
+      <canvas class="hole" id="holeCv" width="680" height="280"></canvas>
+      <div id="rInfo">
+        <div class="rtier" id="rTier"></div>
+        <div class="rans" id="rAns"></div>
+        <div class="rpts" id="rPts"></div>
+        <div class="rline" id="rLine"></div>
+        <div class="corr" id="rCorr"></div>
+      </div>
+      <button class="big blue" id="nextBtn">Next hole ▶</button>
+      <div class="paused" id="paused"></div>
+      <div id="rMore">
+        <div class="bars" id="rBars"></div>
+        <div class="note">Popularity is estimated</div>
+        <div class="rare" id="rRare"></div>
+      </div>
+    </div>
+    <form class="inputrow" id="form" autocomplete="off">
+      <div class="ring"><svg width="58" height="58"><circle cx="29" cy="29" r="25" fill="none" stroke="#eef7f1" stroke-width="6"/><circle id="ringArc" cx="29" cy="29" r="25" fill="none" stroke="#2e9e5b" stroke-width="6" stroke-linecap="round" stroke-dasharray="157.1" stroke-dashoffset="0"/></svg><span id="tSec">20</span></div>
+      <input id="guess" placeholder="Your answer…" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="go">
+      <button class="go" type="submit">Swing</button>
+    </form>
+    <div id="extras">
       <div class="fb" id="fb"></div>
       <div class="sugg" id="sugg"></div>
       <div class="wrong" id="wrongList"></div>
-    </div>
-    <div id="reveal" class="hidden">
-      <div class="rbird" id="rBird"></div>
-      <div class="rtier" id="rTier"></div>
-      <div class="rans" id="rAns"></div>
-      <div class="rpts" id="rPts"></div>
-      <div class="rline" id="rLine"></div>
-      <div class="corr" id="rCorr"></div>
-      <div class="bars" id="rBars"></div>
-      <div class="note">Popularity is estimated</div>
-      <div class="rare" id="rRare"></div>
-      <button class="big blue" id="nextBtn">Climb ▲</button>
     </div>
   </div>
 </div>
@@ -223,33 +252,34 @@ if (AD_CLIENT) adConfig({ preloadAdBreaks: 'on', sound: 'off' });
 <!-- RESULTS -->
 <div id="results" class="screen hidden">
   <div class="card">
-    <div class="reshead"><span>🐦 Sky Bird</span><span id="resMode"></span></div>
+    <div class="reshead"><span>⛳ Long Shot</span><span id="resMode"></span></div>
     <div class="score" id="resScore"></div>
     <div class="zoneName" id="resZone"></div>
+    <div class="ptsline" id="resPts"></div>
     <div class="vs hidden" id="vsBox"></div>
+    <div class="sect">Scorecard</div>
+    <div id="logSvg"></div>
     <div id="distBox">
-      <div class="sect">How you compare</div>
+      <div class="sect">How you compare (points)</div>
       <div id="distSvg"></div>
       <div class="pct" id="resPct"></div>
       <div class="pctnote">Compared with simulated players on these same prompts, until real player data is live.</div>
     </div>
-    <div class="sect">Flight log · higher = rarer</div>
-    <div id="logSvg"></div>
     <div class="sect">Your answers</div>
     <div class="alist" id="resList"></div>
-    <div class="sect">Altitude guide</div>
+    <div class="sect">Round guide</div>
     <div class="guide" id="guide"></div>
     <div class="stack" style="margin-top:16px">
       <button class="big green" id="shareBtn">📣 Share result</button>
       <button class="big" id="textBtn">💬 Text a friend · challenge them</button>
-      <button class="big blue" id="keepBtn">∞ Keep flying</button>
+      <button class="big blue" id="keepBtn">∞ Play Endless</button>
       <div class="row"><button class="big ghost" id="resArchive">🗓️ Archive</button><button class="big ghost" id="resPacks">🎒 Packs</button><button class="big ghost" id="resHome">🏠</button></div>
     </div>
     <div class="countdown" id="countdown" style="margin-top:12px"></div>
   </div>
   <div class="card social hidden" id="socialCard">
     <div class="sect" style="margin-top:0">📸 <span id="socNet"></span></div>
-    <h2>Follow Sky Bird</h2>
+    <h2>Follow Long Shot</h2>
     <div style="color:var(--blue-d);font-weight:600" id="socHandle"></div>
     <p style="color:var(--muted);margin:6px 0 12px">New prompts, rare-answer roundups and streak shout-outs.</p>
     <a class="big" id="socLink" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none">Follow ↗</a>
@@ -260,7 +290,7 @@ if (AD_CLIENT) adConfig({ preloadAdBreaks: 'on', sound: 'off' });
 <div id="archive" class="screen hidden">
   <div class="card">
     <h2>🗓️ Archive</h2>
-    <div style="color:var(--muted)">Fly any past daily. Archive flights don't change your streak.</div>
+    <div style="color:var(--muted)">Play any past round. Archive rounds don't change your streak.</div>
     <div class="list" id="archList"></div>
     <button class="big ghost" style="margin-top:14px" onclick="showHome()">🏠 Home</button>
   </div>
@@ -270,21 +300,21 @@ if (AD_CLIENT) adConfig({ preloadAdBreaks: 'on', sound: 'off' });
 <div id="packs" class="screen hidden">
   <div class="card">
     <h2>🎒 Themed packs</h2>
-    <div style="color:var(--muted)">7 prompts from one theme. Nature is always free; watch a short ad to unlock any other pack for today.</div>
+    <div style="color:var(--muted)">7 holes from one theme. Nature is always free; watch a short ad to unlock any other pack for today.</div>
     <div class="list" id="packList"></div>
     <button class="big ghost" style="margin-top:14px" onclick="showHome()">🏠 Home</button>
   </div>
 </div>
 
-<!-- OUT OF FEATHERS -->
+<!-- OUT OF BALLS -->
 <div id="contModal" class="modal hidden">
   <div class="card">
-    <div style="font-size:44px">🪶</div>
-    <h2 style="margin:6px 0">Out of feathers!</h2>
-    <p style="color:var(--muted)">You're at <b id="contAlt"></b>. Keep climbing?</p>
+    <div style="font-size:44px">💦</div>
+    <h2 style="margin:6px 0">Out of balls!</h2>
+    <p style="color:var(--muted)">You're <b id="contAlt"></b>. Take a mulligan?</p>
     <div class="stack">
-      <button class="big green" id="contAd">📺 Watch an ad for +1 feather</button>
-      <button class="big ghost" id="contEnd">Land and see results</button>
+      <button class="big green" id="contAd">📺 Watch an ad for +1 ball</button>
+      <button class="big ghost" id="contEnd">Finish the round</button>
     </div>
   </div>
 </div>
@@ -306,27 +336,44 @@ const fmt = n => Math.round(n).toLocaleString();
 // ---------- content ----------
 const CATS = SKY_CATEGORIES.map(SkyMatch.parseCategory);
 const catIdx = p => CATS.findIndex(c => c.p === p);
-const PER = 25, N = 7, LAUNCH = new Date(2026, 10, 1), MAXPTS = N * 550;
+const PER = 20, N = 7, PAR = 4, LAUNCH = new Date(2026, 10, 1), MAXPTS = N * 550;
+// Every prompt is a par-4 hole. The rarer the answer (pop = rough % of players who'd say it), the fewer strokes.
 const TIERS = [
-  { min: 8, e: '🐤', n: 'Common', pts: 50, line: 'Popular pick. Half the flock said that.' },
-  { min: 2, e: '🐦', n: 'Solid', pts: 150, line: 'Solid. Up above the rooftops.' },
-  { min: 0.4, e: '🦜', n: 'Rare', pts: 300, line: 'Rare air. Nice find.' },
-  { min: 0, e: '🦅', n: 'Legendary', pts: 500, line: 'Legendary. Hardly anyone flies this high.' }
+  { min: 15, k: 'dbl', e: '🏖️', n: 'Double Bogey', over: 2, pts: 50, line: 'In the bunker. Loads of people said that.' },
+  { min: 6, k: 'bog', e: '🌲', n: 'Bogey', over: 1, pts: 100, line: 'Into the trees. A popular pick.' },
+  { min: 2, k: 'par', e: '⛳', n: 'Par', over: 0, pts: 200, line: 'On the green, two putts. Solid.' },
+  { min: 0.5, k: 'bir', e: '🐦', n: 'Birdie', over: -1, pts: 300, line: 'Birdie! Not many people went there.' },
+  { min: 0.1, k: 'eag', e: '🦅', n: 'Eagle', over: -2, pts: 400, line: 'Eagle! A rare find, and it dropped.' },
+  { min: 0, k: 'ace', e: '🏆', n: 'Hole in One', over: -3, pts: 500, line: 'HOLE IN ONE! Almost nobody said that.' }
 ];
-const MISS = { e: '☁️', n: 'Missed', pts: 0, line: 'Lost in the clouds.' };
+const MISS = { k: 'tri', e: '💦', n: 'Triple Bogey', over: 3, pts: 0, line: 'In the water. No answer this time.' };
+const ALL_TIERS = [...TIERS, MISS];
 const tierOf = pop => TIERS.find(t => pop >= t.min);
-const tierByName = n => TIERS.find(t => t.n === n) || MISS;
+// Rounds saved before the golf update used bird tiers; read them as the nearest golf score.
+const OLD_TIER = { Common: 'bog', Solid: 'par', Rare: 'bir', Legendary: 'eag', Missed: 'tri' };
+const resTier = r => ALL_TIERS.find(t => t.k === (r.k || OLD_TIER[r.n])) || MISS;
+const recPar = rec => rec.results.reduce((s, r) => s + resTier(r).over, 0);
+const fmtPar = x => x === 0 ? 'E' : x > 0 ? '+' + x : '−' + -x;
+const parWords = x => x === 0 ? 'even par' : x < 0 ? `${-x} under par` : `${x} over par`;
+const strokes = n => `${n} stroke${n === 1 ? '' : 's'}`;
+// Round guide by score to par: [worst score in the band, emoji, name, line].
 const BANDS = [
-  [0, '🌳', 'Treetops', 'Still in the nest. Plenty of sky above you.'],
-  [700, '☁️', 'Low Clouds', 'Off the ground and flapping. Good start.'],
-  [1500, '🌤️', 'Cloud Nine', 'Rare air. Well flown.'],
-  [2300, '✈️', 'Jet Stream', 'Cruising with the jets. Seriously high.'],
-  [3100, '🚀', 'Edge of Space', 'Barely anyone gets up here. Absurd.'],
-  [4200, '🛰️', 'Orbit', 'Endless legend. You left the sky behind.'],
-  [7000, '🌙', 'The Moon', 'You flew to the Moon. On answers alone.']
+  [-10, '🏆', 'Legend of the links', 'Ten under or better. Unreal.'],
+  [-6, '🧥', 'Green jacket', 'Major-champion golf.'],
+  [-3, '🏌️', 'Tour pro', 'You could do this for a living.'],
+  [-1, '🐦', 'Broke par', 'Under par. First round is on you.'],
+  [0, '⛳', 'Even par', 'Right on the number. Steady.'],
+  [4, '🧢', 'Weekend golfer', 'A few over. Respectable.'],
+  [9, '🌲', 'In the trees', 'Rough day. Go for rarer answers.'],
+  [Infinity, '💦', 'Ball hawk', 'You found every pond. New round tomorrow.']
 ];
-const bandOf = s => BANDS.filter(b => s >= b[0]).pop();
-const zoneOf = s => { const b = bandOf(s); return b[1] + ' ' + b[2]; };
+const bandOf = x => BANDS.find(b => x <= b[0]);
+function bandRange(i) {
+  const hi = BANDS[i][0], lo = i ? BANDS[i - 1][0] + 1 : -Infinity;
+  if (lo === -Infinity) return `${fmtPar(hi)} or better`;
+  if (hi === Infinity) return `${fmtPar(lo)} or worse`;
+  return lo === hi ? fmtPar(hi) : `${fmtPar(lo)} to ${fmtPar(hi)}`;
+}
 const PACKS = [
   { id: 'nature', icon: '🌿', name: 'Nature', free: true, cats: ['Name a bird', 'Name an ocean animal', 'Name a kind of tree', 'Name a flower', 'Name an insect', 'Name a dog breed', 'Name a dinosaur', 'Name a fruit', 'Name a vegetable', 'Name a cat breed', 'Name a horse breed', 'Name a fish', 'Name a member of the cat family', 'Name a farm animal', 'Name a berry', 'Name a nut', 'Name a mammal', 'Name a reptile', 'Name an amphibian', 'Name an endangered animal', 'Name a nocturnal animal', 'Name an animal that lives in Australia', 'Name a baby animal'] },
   { id: 'food', icon: '🍽️', name: 'Food & Kitchen', cats: ['Name a fruit', 'Name a vegetable', 'Name a pizza topping', 'Name a breakfast food', 'Name a cheese', 'Name a pasta shape', 'Name a spice or herb', 'Name a type of bread', 'Name a dessert', 'Name a candy', 'Name a Mexican dish', 'Name an Italian dish', 'Name a sandwich', 'Name a soup', 'Name a coffee drink', 'Name a soda or soft drink', 'Name a cocktail', 'Name a fast-food chain', 'Name a kitchen appliance', 'Name a breakfast cereal', 'Name a snack food', 'Name an ice cream flavor', 'Name a kind of tea', 'Name a condiment', 'Name a kind of sushi', 'Name a Chinese takeout dish', 'Name a pastry'] },
@@ -341,9 +388,9 @@ const PACKS = [
 ].map(p => ({ ...p, idx: p.cats.map(catIdx).filter(i => i >= 0) }));
 
 // ---------- challenge links (no login: everything lives in the URL) ----------
-// ?f=36&s=1700           daily/archive flight #36, friend scored 1700
-// ?p=food&q=3.8.12&s=900 a pack run with exactly these prompts
-// ?m=e&s=2400            endless
+// ?f=36&s=1700&g=-3      daily/archive round #36: friend scored 1700 pts, 3 under par
+// ?p=food&q=3.8.12&s=900 a pack run with exactly these prompts (g optional everywhere;
+// ?m=e&s=2400            endless                              older links have no g)
 let challenge = (() => {
   const u = new URLSearchParams(location.search), s = Number(u.get('s'));
   if (!u.has('s') || !(s >= 0) || s > 100000) return null;
@@ -355,12 +402,14 @@ let challenge = (() => {
   } else if (u.get('m') === 'e') c = { mode: 'endless' };
   if (!c) return null;
   c.score = Math.round(s);
+  const g = Number(u.get('g'));
+  if (u.has('g') && Number.isInteger(g) && Math.abs(g) <= 5000) c.par = g;
   try { history.replaceState(null, '', location.pathname); } catch (e) {}
   return c;
 })();
 function siteUrl() { return SITE_URL || (location.origin + location.pathname.replace(/index\.html$/, '')); }
 function challengeLink(rec) {
-  const base = siteUrl(), s = Math.round(rec.score);
+  const base = siteUrl(), s = Math.round(rec.score) + '&g=' + recPar(rec);
   if (rec.mode === 'pack') return `${base}?p=${rec.pack}&q=${rec.cats.join('.')}&s=${s}`;
   if (rec.mode === 'endless') return `${base}?m=e&s=${s}`;
   return `${base}?f=${rec.day}&s=${s}`;
@@ -369,11 +418,11 @@ function startChallenge() {
   const c = challenge; if (!c) return;
   if (c.mode === 'day') {
     const rec = getDays()[c.day];
-    if (rec) { rec.vs = c.score; return showResults(rec); }
-    return begin({ mode: c.day === dayNum() ? 'daily' : 'archive', day: c.day, queue: dailyCats(c.day), n: N, vs: c.score });
+    if (rec) { rec.vs = c.score; if (c.par !== undefined) rec.vsPar = c.par; return showResults(rec); }
+    return begin({ mode: c.day === dayNum() ? 'daily' : 'archive', day: c.day, queue: dailyCats(c.day), n: N, vs: c.score, vsPar: c.par });
   }
-  if (c.mode === 'pack') return begin({ mode: 'pack', pack: c.pack, queue: c.q, n: c.q.length, vs: c.score });
-  begin({ mode: 'endless', queue: shuffle([...CATS.keys()], Math.random), n: Infinity, feathers: 3, vs: c.score });
+  if (c.mode === 'pack') return begin({ mode: 'pack', pack: c.pack, queue: c.q, n: c.q.length, vs: c.score, vsPar: c.par });
+  begin({ mode: 'endless', queue: shuffle([...CATS.keys()], Math.random), n: Infinity, feathers: 3, vs: c.score, vsPar: c.par });
 }
 
 function dayNum(d = new Date()) { const a = new Date(d.getFullYear(), d.getMonth(), d.getDate()); return Math.round((a - LAUNCH) / 864e5) + 1; }
@@ -444,28 +493,34 @@ function simulate(idxs, n = 1500) {
   return out;
 }
 
-// ---------- sky background ----------
+// ---------- course background ----------
 const sky = $('sky'), sctx = sky.getContext('2d');
-let skyAlt = 0, skyTarget = 0;
-const clouds = Array.from({ length: 9 }, () => ({ x: Math.random(), y: Math.random(), s: 0.6 + Math.random(), v: 0.004 + Math.random() * 0.01 }));
-const stars = Array.from({ length: 90 }, () => ({ x: Math.random(), y: Math.random(), s: Math.random() * 1.6 + 0.4 }));
+const clouds = Array.from({ length: 7 }, () => ({ x: Math.random(), y: Math.random() * 0.7, s: 0.6 + Math.random(), v: 0.004 + Math.random() * 0.01 }));
 function sizeSky() { sky.width = innerWidth; sky.height = innerHeight; }
 addEventListener('resize', sizeSky); sizeSky();
-const mix = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t));
 function drawSky() {
-  skyAlt += (skyTarget - skyAlt) * 0.04;
-  const f = Math.min(1, skyAlt / 4000), W = sky.width, H = sky.height;
-  const top = f < 0.5 ? mix([79, 179, 255], [36, 92, 190], f * 2) : mix([36, 92, 190], [8, 12, 40], (f - 0.5) * 2);
-  const bot = f < 0.5 ? mix([200, 238, 255], [120, 170, 235], f * 2) : mix([120, 170, 235], [40, 30, 90], (f - 0.5) * 2);
-  const g = sctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, `rgb(${top})`); g.addColorStop(1, `rgb(${bot})`);
-  sctx.fillStyle = g; sctx.fillRect(0, 0, W, H);
-  if (f > 0.45) { sctx.fillStyle = `rgba(255,255,255,${Math.min(1, (f - 0.45) * 2)})`; for (const s of stars) sctx.fillRect(s.x * W, s.y * H, s.s, s.s); }
-  sctx.fillStyle = `rgba(255,255,255,${0.55 * (1 - f * 0.8)})`;
-  for (const c of clouds) {
-    c.x += c.v / 60; if (c.x > 1.2) c.x = -0.2;
-    const y = ((c.y + skyAlt / 2500) % 1.3) * H - 0.15 * H, x = c.x * W, s = 46 * c.s;
-    sctx.beginPath(); sctx.arc(x, y, s, 0, 7); sctx.arc(x + s, y + 8, s * 0.8, 0, 7); sctx.arc(x - s, y + 10, s * 0.7, 0, 7); sctx.fill();
+  const W = sky.width, H = sky.height, hz = Math.round(H * 0.36), c = sctx;
+  const g = c.createLinearGradient(0, 0, 0, hz); g.addColorStop(0, '#5fb8ff'); g.addColorStop(1, '#d6f0ff');
+  c.fillStyle = g; c.fillRect(0, 0, W, hz + 2);
+  c.fillStyle = 'rgba(255,255,255,.75)';
+  for (const k of clouds) {
+    k.x += k.v / 60; if (k.x > 1.2) k.x = -0.2;
+    const x = k.x * W, y = k.y * hz * 0.8 + 20, s = 34 * k.s;
+    c.beginPath(); c.arc(x, y, s, 0, 7); c.arc(x + s, y + 6, s * 0.8, 0, 7); c.arc(x - s, y + 8, s * 0.7, 0, 7); c.fill();
   }
+  c.fillStyle = '#86c97c'; c.beginPath(); c.moveTo(0, hz + 10);
+  for (let x = 0; x <= W + 20; x += 20) c.lineTo(x, hz - 16 - Math.sin(x / 150) * 14 - Math.sin(x / 47) * 3);
+  c.lineTo(W, hz + 10); c.fill();
+  c.fillStyle = '#3f8f4c';
+  for (let x = 0; x < W + 30; x += 24) { c.beginPath(); c.arc(x, hz + 6, 14 + (x * 13 % 7), Math.PI, 0); c.fill(); }
+  c.fillStyle = '#5bb253'; c.fillRect(0, hz + 5, W, H);
+  c.fillStyle = '#66bd5d';
+  for (let x = -H; x < W; x += 110) { c.beginPath(); c.moveTo(x, hz + 5); c.lineTo(x + 55, hz + 5); c.lineTo(x + 55 + H * 0.5, H); c.lineTo(x + H * 0.5, H); c.fill(); }
+  const fx = W * 0.82, fy = hz + 18;
+  c.fillStyle = '#8fdc7e'; c.beginPath(); c.ellipse(fx, fy, 46, 9, 0, 0, 7); c.fill();
+  c.strokeStyle = '#fff'; c.lineWidth = 2; c.beginPath(); c.moveTo(fx, fy); c.lineTo(fx, fy - 34); c.stroke();
+  const w = Math.sin(performance.now() / 400) * 2;
+  c.fillStyle = '#e5484d'; c.beginPath(); c.moveTo(fx, fy - 34); c.lineTo(fx + 16, fy - 29 + w); c.lineTo(fx, fy - 24); c.fill();
   requestAnimationFrame(drawSky);
 }
 requestAnimationFrame(drawSky);
@@ -501,32 +556,188 @@ function toast(msg) { const t = $('toast'); t.textContent = msg; t.classList.rem
 
 // ---------- sound ----------
 let actx = null, muted = store.get('muted', false);
+const audio = () => (actx = actx || new (window.AudioContext || window.webkitAudioContext)());
 function chirp(notes) {
   if (muted) return;
   try {
-    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
-    notes.forEach(([f, at, d]) => {
-      const t = actx.currentTime + at, o = actx.createOscillator(), g = actx.createGain();
-      o.type = 'triangle'; o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(f * 1.3, t + d);
+    const a = audio();
+    notes.forEach(([f, at, d, f2]) => {
+      const t = a.currentTime + at, o = a.createOscillator(), g = a.createGain();
+      o.type = 'triangle'; o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(f2 || f * 1.3, t + d);
       g.gain.setValueAtTime(0.06, t); g.gain.exponentialRampToValueAtTime(0.0001, t + d);
-      o.connect(g).connect(actx.destination); o.start(t); o.stop(t + d + 0.02);
+      o.connect(g).connect(a.destination); o.start(t); o.stop(t + d + 0.02);
     });
   } catch (e) {}
 }
-const SFX = { Common: [[520, 0, .1]], Solid: [[520, 0, .1], [660, .09, .1]], Rare: [[520, 0, .1], [660, .09, .1], [880, .18, .14]], Legendary: [[520, 0, .1], [660, .08, .1], [880, .16, .1], [1175, .24, .25]], Missed: [[300, 0, .25]], wrong: [[200, 0, .12]] };
+// A burst of filtered noise: the club strike, a splash, sand, leaves.
+function noise(dur, freq, vol = 0.25) {
+  if (muted) return;
+  try {
+    const a = audio(), n = Math.floor(a.sampleRate * dur), b = a.createBuffer(1, n, a.sampleRate), d = b.getChannelData(0);
+    for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 2);
+    const s = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain();
+    s.buffer = b; f.type = 'bandpass'; f.frequency.value = freq; f.Q.value = 0.8; g.gain.value = vol;
+    s.connect(f).connect(g).connect(a.destination); s.start();
+  } catch (e) {}
+}
+const SFX = {
+  ace: [[523, 0, .1], [659, .08, .1], [784, .16, .1], [1047, .24, .12], [1319, .34, .35]],
+  eag: [[523, 0, .1], [659, .08, .1], [784, .16, .1], [1047, .24, .28]],
+  bir: [[523, 0, .1], [659, .09, .1], [880, .18, .18]],
+  par: [[523, 0, .1], [659, .09, .15]],
+  bog: [[392, 0, .18, 370]],
+  dbl: [[330, 0, .14, 311], [262, .13, .22, 240]],
+  tri: [[262, 0, .16, 247], [196, .15, .32, 170]],
+  wrong: [[200, 0, .12]]
+};
 function syncMute() { document.querySelectorAll('.muteBtn').forEach(b => b.textContent = muted ? '🔇' : '🔊'); }
 document.querySelectorAll('.muteBtn').forEach(b => b.onclick = () => { muted = !muted; store.set('muted', muted); syncMute(); });
 syncMute();
 
+// ---------- the shot ----------
+// After each answer the golfer hits a tee shot on a small par-4 hole (340 x 140 drawing units).
+// Rare answers fly at the flag; common ones find the trees, the bunker or the pond.
+const TEE = [32, 101], CUP = [292, 72];
+const SHOTS = {
+  ace: { land: CUP, peak: 64, bend: [170, 40], fly: 950, roll: 0, end: 'cup' },
+  eag: { land: [268, 69], peak: 58, bend: [160, 44], fly: 900, roll: 600, to: CUP, end: 'cup' },
+  bir: { land: [266, 76], peak: 54, bend: [160, 50], fly: 880, roll: 520, to: [284, 75], end: 'green' },
+  par: { land: [250, 80], peak: 50, bend: [150, 58], fly: 860, roll: 460, to: [263, 81], end: 'green' },
+  bog: { land: [168, 46], peak: 34, bend: [70, 44], fly: 760, roll: 0, end: 'trees' },
+  dbl: { land: [228, 104], peak: 42, bend: [140, 124], fly: 800, roll: 0, end: 'sand' },
+  tri: { land: [110, 117], peak: 16, bend: [52, 134], fly: 620, roll: 0, end: 'water' }
+};
+const quad = (a, b, c, u) => (1 - u) * (1 - u) * a + 2 * (1 - u) * u * b + u * u * c;
+const ease = u => 1 - Math.pow(1 - u, 3);
+const rnd = (a, b) => a + Math.random() * (b - a);
+let shotRaf = 0;
+function burst(st, x, y, n, cols, sp, up, grav, life, size) {
+  for (let i = 0; i < n; i++) st.parts.push({ x, y, vx: rnd(-sp, sp), vy: -rnd(up * 0.3, up), g: grav, life: rnd(life * 0.6, life), max: life, col: cols[i % cols.length], r: rnd(size * 0.6, size) });
+}
+function playShot(k, onLand) {
+  const c = $('holeCv').getContext('2d'), S = SHOTS[k];
+  const T_BACK = 260, T_IMP = 380, T_LAND = T_IMP + S.fly, T_STOP = T_LAND + S.roll, T_END = T_STOP + 900;
+  const st = { club: 0.3, ball: { x: TEE[0], y: TEE[1], h: 0, vis: true }, trail: [], parts: [], rings: [], shake: 0, wave: 0, sunk: false };
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let hit = false, landed = false, stopped = false, last = performance.now();
+  const t0 = last - (reduce ? T_STOP : 0);
+  cancelAnimationFrame(shotRaf);
+  const frame = now => {
+    const t = now - t0, dt = Math.min(50, now - last) / 1000; last = now;
+    // the swing: back, down through the ball, follow-through
+    if (t < T_BACK) st.club = 0.3 - 2.9 * ease(t / T_BACK);
+    else if (t < T_IMP) st.club = -2.6 + 2.9 * Math.pow((t - T_BACK) / (T_IMP - T_BACK), 2);
+    else st.club = 0.3 + 2.0 * ease(Math.min(1, (t - T_IMP) / 220));
+    if (t >= T_IMP && !hit) { hit = true; if (!reduce) { noise(0.06, 2600, 0.5); chirp([[1100, 0, .04]]); } }
+    if (t >= T_IMP && t < T_LAND) {
+      const u = (t - T_IMP) / S.fly, gx = quad(TEE[0], S.bend[0], S.land[0], u), gy = quad(TEE[1], S.bend[1], S.land[1], u);
+      st.ball = { x: gx, y: gy, h: 4 * S.peak * u * (1 - u), vis: true };
+      st.trail.push([gx, gy - st.ball.h]); if (st.trail.length > 16) st.trail.shift();
+    } else if (t >= T_LAND) {
+      if (!landed) {
+        landed = true; st.trail = [];
+        const [x, y] = S.land;
+        if (S.end === 'trees') { st.shake = 1; burst(st, x, y - 4, 14, ['#2f7d3a', '#4caf50', '#7cc56f'], 30, 40, 60, 1.1, 2.2); noise(0.35, 3200, 0.18); }
+        if (S.end === 'sand') { burst(st, x, y, 22, ['#e8cf8a', '#d9bb6c', '#f6e7b9'], 45, 70, 170, 0.7, 1.8); noise(0.25, 1400, 0.3); }
+        if (S.end === 'water') { burst(st, x, y, 24, ['#7cc4f5', '#ffffff', '#4aa3e8'], 35, 95, 230, 0.75, 1.8); st.rings.push({ r: 0 }, { r: -7 }, { r: -14 }); noise(0.5, 500, 0.45); }
+        if (S.end === 'green' || S.end === 'cup') burst(st, x, y, 6, ['#c8f5b8'], 12, 14, 80, 0.35, 1.2);
+      }
+      if (S.roll && t < T_STOP) {
+        const u = (t - T_LAND) / S.roll, e = ease(u);
+        st.ball = { x: S.land[0] + (S.to[0] - S.land[0]) * e, y: S.land[1] + (S.to[1] - S.land[1]) * e, h: 6 * Math.abs(Math.sin(Math.PI * Math.min(1, u * 2.2))) * (1 - u), vis: true };
+      } else if (!stopped) {
+        stopped = true;
+        const at = S.to || S.land;
+        st.ball = { x: at[0], y: at[1], h: 0, vis: S.end === 'green' || S.end === 'sand', half: S.end === 'sand' };
+        if (S.end === 'cup') {
+          st.banner = { t: 0, text: k === 'ace' ? 'HOLE IN ONE!' : 'EAGLE!', col: k === 'ace' ? '#ffd400' : '#e9d8ff' };
+          st.sunk = true; chirp([[1568, 0, .05], [1760, .09, .07]]);
+          burst(st, CUP[0], CUP[1] - 8, k === 'ace' ? 40 : 24, ['#e5484d', '#f2c200', '#1f5fa8', '#2e9e5b', '#ffffff', '#ff7ad9'], 80, 130, 170, 1.2, 2.2);
+        }
+        onLand();
+      }
+    }
+    st.shake = Math.max(0, st.shake - dt * 2.2);
+    if (st.banner) st.banner.t += dt;
+    st.wave += dt * (st.sunk ? 16 : 3);
+    st.parts = st.parts.filter(p => (p.life -= dt) > 0);
+    st.parts.forEach(p => { p.vy += p.g * dt; p.x += p.vx * dt; p.y += p.vy * dt; });
+    st.rings.forEach(r => { r.r += dt * 24; });
+    drawHole(c, st, now);
+    if (t < T_END) shotRaf = requestAnimationFrame(frame);
+  };
+  shotRaf = requestAnimationFrame(frame);
+}
+function ell(c, x, y, rx, ry, col) { c.fillStyle = col; c.beginPath(); c.ellipse(x, y, rx, ry, 0, 0, 7); c.fill(); }
+function circ(c, x, y, r, col) { c.fillStyle = col; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); }
+function drawHole(c, st, now) {
+  const s = c.canvas.width / 340;
+  c.setTransform(s, 0, 0, s, 0, 0);
+  // sky and the tree line behind the hole
+  const g = c.createLinearGradient(0, 0, 0, 40); g.addColorStop(0, '#8fd0ff'); g.addColorStop(1, '#e2f5ff');
+  c.fillStyle = g; c.fillRect(0, 0, 340, 40);
+  for (let x = -6; x < 350; x += 12) circ(c, x, 41, 8 + ((x * 7) % 5), '#3e8e4f');
+  // rough with mowing stripes
+  c.fillStyle = '#5fae55'; c.fillRect(0, 38, 340, 102);
+  c.fillStyle = 'rgba(255,255,255,.06)';
+  for (let x = -140; x < 340; x += 30) { c.beginPath(); c.moveTo(x, 38); c.lineTo(x + 15, 38); c.lineTo(x + 85, 140); c.lineTo(x + 70, 140); c.fill(); }
+  // fairway, pond, bunker, green
+  c.fillStyle = '#7ccf6c'; c.beginPath(); c.moveTo(16, 112); c.quadraticCurveTo(140, 56, 252, 58); c.quadraticCurveTo(272, 74, 252, 92); c.quadraticCurveTo(150, 94, 28, 128); c.closePath(); c.fill();
+  ell(c, 110, 118, 42, 12, '#3f9be0'); ell(c, 104, 115, 22, 4, 'rgba(255,255,255,.35)');
+  st.rings.forEach(r => { if (r.r > 0 && r.r < 28) { c.strokeStyle = `rgba(255,255,255,${1 - r.r / 28})`; c.lineWidth = 1.2; c.beginPath(); c.ellipse(110, 117, r.r, r.r * 0.3, 0, 0, 7); c.stroke(); } });
+  ell(c, 228, 104, 25, 8.5, '#dcc27e'); ell(c, 228, 103.5, 23, 7.2, '#f3dfa6');
+  ell(c, 285, 73, 48, 18.5, '#86d873'); ell(c, 285, 73, 44, 16, '#a6ea92');
+  ell(c, CUP[0], CUP[1], 3.6, 1.6, '#173a24');
+  // trees (shake when a ball crashes in)
+  const sh = st.shake ? Math.sin(now / 28) * st.shake * 2.2 : 0;
+  [[150, 50, 12], [168, 44, 14], [188, 52, 11]].forEach(([x, y, r]) => { c.fillStyle = '#6b4a2b'; c.fillRect(x - 1.5, y + 2, 3, 9); circ(c, x + sh, y - 2, r, '#2f7d3a'); circ(c, x + sh - r * 0.3, y - 5, r * 0.6, '#3f9a4a'); });
+  // tee box
+  c.fillStyle = '#9ae289'; c.beginPath(); c.roundRect ? c.roundRect(14, 97, 34, 9, 3) : c.rect(14, 97, 34, 9); c.fill();
+  // flag (flutters, and dances when the ball drops)
+  c.strokeStyle = '#f7f7f7'; c.lineWidth = 1.4; c.beginPath(); c.moveTo(CUP[0], CUP[1]); c.lineTo(CUP[0], 30); c.stroke();
+  const w = Math.sin(st.wave) * (st.sunk ? 3.5 : 1.2);
+  c.fillStyle = '#e5484d'; c.beginPath(); c.moveTo(CUP[0], 30); c.quadraticCurveTo(CUP[0] + 9, 32 + w, CUP[0] + 19, 35 + w); c.lineTo(CUP[0], 41); c.fill();
+  // golfer: a simple figure whose club swings around the hands
+  const hx = 23 + 7 * Math.sin(st.club * 0.8), hy = 79 + 7 * Math.cos(st.club * 0.8);
+  const cx = hx + 17 * Math.sin(st.club), cy = hy + 17 * Math.cos(st.club);
+  c.lineCap = 'round';
+  c.strokeStyle = '#2b2b33'; c.lineWidth = 2.6; c.beginPath(); c.moveTo(19, 101); c.lineTo(22, 89); c.lineTo(26, 101); c.stroke();
+  c.strokeStyle = '#1f5fa8'; c.lineWidth = 3.4; c.beginPath(); c.moveTo(22, 89); c.lineTo(23, 77); c.stroke();
+  c.strokeStyle = '#f1c27d'; c.lineWidth = 1.8; c.beginPath(); c.moveTo(23, 78); c.lineTo(hx, hy); c.stroke();
+  c.strokeStyle = '#9aa3ad'; c.lineWidth = 1.2; c.beginPath(); c.moveTo(hx, hy); c.lineTo(cx, cy); c.stroke();
+  circ(c, cx, cy, 1.6, '#555');
+  circ(c, 23.5, 72, 3.6, '#f1c27d');
+  c.fillStyle = '#e5484d'; c.beginPath(); c.ellipse(23.5, 69.6, 4, 1.9, 0, Math.PI, 0); c.fill(); c.fillRect(23.5, 69, 4.5, 1.4);
+  // trail, shadow, ball
+  st.trail.forEach(([x, y], i) => circ(c, x, y, 1 + i / 16, `rgba(255,255,255,${(i + 1) / st.trail.length * 0.5})`));
+  const b = st.ball;
+  if (b.vis) {
+    if (b.h > 0.5) ell(c, b.x, b.y + 1, 2.6, 1, 'rgba(0,0,0,.25)');
+    const r = 2.3 + b.h * 0.018;
+    if (b.half) { c.fillStyle = '#fff'; c.beginPath(); c.arc(b.x, b.y, r, Math.PI, 0); c.fill(); }
+    else { circ(c, b.x, b.y - b.h, r, '#fff'); c.strokeStyle = 'rgba(0,0,0,.25)'; c.lineWidth = 0.5; c.beginPath(); c.arc(b.x, b.y - b.h, r, 0, 7); c.stroke(); }
+  }
+  if (st.banner) {
+    const u = Math.min(1, st.banner.t / 0.25), sc = 0.6 + 0.4 * u + Math.sin(now / 120) * 0.02;
+    c.save(); c.translate(170, 22); c.scale(sc, sc); c.globalAlpha = u;
+    c.font = '700 22px Fredoka, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.lineWidth = 5; c.strokeStyle = '#7a4a00'; c.strokeText(st.banner.text, 0, 0); c.fillStyle = st.banner.col; c.fillText(st.banner.text, 0, 0);
+    c.restore(); c.globalAlpha = 1;
+  }
+  st.parts.forEach(p => { c.globalAlpha = Math.max(0, Math.min(1, p.life / p.max * 1.5)); circ(c, p.x, p.y, p.r, p.col); });
+  c.globalAlpha = 1;
+}
+
 // ---------- game ----------
-let G = null, raf = 0;
+let G = null, raf = 0, autoT = 0;
+const AUTO_SEC = 3;
 const SCREENS = ['home', 'play', 'results', 'archive', 'packs'];
 function show(id) { for (const s of SCREENS) $(s).classList.toggle('hidden', s !== id); scrollTo(0, 0); }
 const getDays = () => store.get('days', {});
 const modeLabel = g => g.mode === 'daily' ? `Daily #${g.day}` : g.mode === 'archive' ? `Archive #${g.day}` : g.mode === 'pack' ? `${g.pack.icon} ${g.pack.name}` : '∞ Endless';
 
 function begin(g) {
-  G = Object.assign({ i: 0, score: 0, results: [], feathers: Infinity, continued: false }, g);
+  G = Object.assign({ i: 0, score: 0, par: 0, results: [], feathers: Infinity, continued: false }, g);
   show('play'); nextPrompt();
 }
 function startDaily(day = dayNum()) {
@@ -546,33 +757,36 @@ function startPack(pack) {
 }
 
 function renderHud() {
-  $('altLbl').textContent = fmt(G.score) + ' ft';
+  const lbl = $('altLbl'); lbl.textContent = fmtPar(G.par); lbl.className = G.par < 0 ? 'under' : '';
+  const sq = r => `<div class="sq t-${r.tier.k}">${r.tier.e}</div>`;
+  const holeNo = G.results.length + (G.phase === 'answer' ? 1 : 0);
   if (G.n !== Infinity) {
-    $('squares').innerHTML = Array.from({ length: G.n }, (_, i) => { const r = G.results[i]; return `<div class="sq ${r ? 't-' + r.tier.n : ''} ${i === G.i && G.phase === 'answer' ? 'cur' : ''}"></div>`; }).join('');
-    $('progLbl').textContent = `Prompt ${Math.min(G.i + 1, G.n)} of ${G.n}`;
+    $('squares').innerHTML = Array.from({ length: G.n }, (_, i) => G.results[i] ? sq(G.results[i]) : `<div class="sq ${i === G.i && G.phase === 'answer' ? 'cur' : ''}">${i + 1}</div>`).join('');
+    $('progLbl').textContent = `Hole ${Math.min(Math.max(holeNo, 1), G.n)} of ${G.n} · ${fmt(G.score)} pts`;
     $('rightLbl').textContent = G.mode === 'pack' ? 'Pack' : G.mode === 'archive' ? 'Archive' : 'Daily';
     $('rightVal').textContent = G.mode === 'pack' ? G.pack.icon : '#' + G.day;
   } else {
-    $('squares').innerHTML = G.results.slice(-10).map(r => `<div class="sq t-${r.tier.n}"></div>`).join('');
-    $('progLbl').textContent = `Prompt ${G.results.length + (G.phase === 'answer' ? 1 : 0)} · ∞`;
-    $('rightLbl').textContent = 'Feathers';
-    $('rightVal').textContent = G.feathers > 0 ? '🪶'.repeat(G.feathers) : '—';
+    $('squares').innerHTML = G.results.slice(-10).map(sq).join('');
+    $('progLbl').textContent = `Hole ${Math.max(holeNo, 1)} · ${fmt(G.score)} pts`;
+    $('rightLbl').textContent = 'Balls';
+    $('rightVal').textContent = G.feathers > 0 ? '⚪'.repeat(G.feathers) : '—';
   }
-  skyTarget = G.score;
 }
 
 function nextPrompt() {
+  clearInterval(autoT); autoT = 0; cancelAnimationFrame(shotRaf);
   if (G.i >= G.n) return finish();
   if (G.mode === 'endless') {
     if (G.feathers <= 0) return G.continued ? finish() : offerContinue();
     if (G.i >= G.queue.length) { G.queue = G.queue.concat(shuffle([...CATS.keys()], Math.random)); }
   }
   G.cat = CATS[G.queue[G.i]]; G.phase = 'answer'; G.wrong = [];
-  $('pLabel').textContent = G.n === Infinity ? `Prompt ${G.i + 1}` : `Prompt ${G.i + 1} of ${G.n}`;
+  $('pLabel').textContent = (G.n === Infinity ? `Hole ${G.i + 1}` : `Hole ${G.i + 1} of ${G.n}`) + ' · Par 4';
   $('pEmoji').textContent = G.cat.e; $('pText').textContent = G.cat.p;
-  $('answerArea').classList.remove('hidden'); $('reveal').classList.add('hidden');
+  $('promptHead').classList.remove('hidden'); $('extras').classList.remove('hidden');
+  $('reveal').classList.add('hidden'); $('form').classList.remove('ghost');
   $('fb').textContent = ''; $('fb').className = 'fb'; $('sugg').innerHTML = ''; $('wrongList').textContent = '';
-  const inp = $('guess'); inp.value = ''; inp.focus();
+  const inp = $('guess'); inp.value = ''; inp.placeholder = 'Your answer…'; inp.focus();
   renderHud();
   G.t0 = performance.now();
   cancelAnimationFrame(raf); tick();
@@ -582,7 +796,7 @@ function tick() {
   if (!G || G.phase !== 'answer') return;
   const left = timeLeft(), arc = $('ringArc');
   arc.setAttribute('stroke-dashoffset', 157.1 * (1 - left / PER));
-  arc.setAttribute('stroke', left < 6 ? '#e5484d' : '#2f8cff');
+  arc.setAttribute('stroke', left < 6 ? '#e5484d' : '#2e9e5b');
   $('tSec').textContent = Math.ceil(left);
   if (left <= 0) return resolve(null, null);
   raf = requestAnimationFrame(tick);
@@ -611,54 +825,80 @@ function submitGuess(raw) {
 }
 
 function resolve(entry, typed) {
-  G.phase = 'reveal'; cancelAnimationFrame(raf);
-  const tier = entry ? tierOf(entry.pop) : MISS;
-  const speed = entry ? Math.round(timeLeft() / PER * 50) : 0;
-  const pts = tier.pts + speed;
-  G.score += pts;
-  G.results.push({ p: G.cat.p, e: G.cat.e, ci: G.queue[G.i], name: entry ? entry.name : null, tier, pts });
+  if (!G || G.phase !== 'answer') return;
+  G.phase = 'reveal'; G.revealAt = performance.now(); cancelAnimationFrame(raf);
+  const cat = G.cat, tier = entry ? tierOf(entry.pop) : MISS;
+  const speed = entry ? Math.round(timeLeft() / PER * 50) : 0, pts = tier.pts + speed;
+  G.score += pts; G.par += tier.over;
+  G.results.push({ p: cat.p, e: cat.e, ci: G.queue[G.i], name: entry ? entry.name : null, tier, pts });
   if (!entry && G.mode === 'endless') G.feathers--;
   G.i++;
-  chirp(SFX[tier.n]);
 
-  $('answerArea').classList.add('hidden'); $('reveal').classList.remove('hidden');
-  $('rBird').textContent = tier.e;
-  $('rTier').textContent = entry ? tier.n : "Time's up";
-  $('rTier').className = 'rtier c-' + tier.n;
+  // The input stays focused but invisible, so phones keep the keyboard up between holes.
+  $('promptHead').classList.add('hidden'); $('extras').classList.add('hidden'); $('form').classList.add('ghost');
+  const inp = $('guess'); inp.value = ''; inp.placeholder = ''; inp.focus();
+  $('reveal').classList.remove('hidden');
+  $('rInfo').classList.add('pending'); $('rMore').classList.add('pending');
+  $('rQ').textContent = `${cat.e} ${cat.p}`;
+  $('rTier').textContent = entry ? `${tier.e} ${tier.n}` : `⏱️ Time's up · ${tier.n}`;
+  $('rTier').className = 'rtier c-' + tier.k;
   $('rAns').textContent = entry ? `“${entry.name}”` : '';
-  $('rPts').textContent = entry ? `+${pts} · climb ${pts} ft` + (speed ? ` (+${speed} speed)` : '') : (G.mode === 'endless' ? 'Lost a feather 🪶' : '+0 ft');
+  $('rPts').textContent = `${strokes(PAR + tier.over)} on a par ${PAR} (${fmtPar(tier.over)}) · ` + (entry ? `+${pts} pts` + (speed ? ` incl. ${speed} speed` : '') : G.mode === 'endless' ? 'lost a ball ⚪' : '+0 pts');
   $('rLine').textContent = tier.line;
   $('rCorr').textContent = typed && SkyMatch.key(typed) !== SkyMatch.key(entry.name) ? `✏️ You typed “${typed.trim()}”, we read it as ${entry.name}` : '';
-  const top = [...G.cat.entries].sort((a, b) => b.pop - a.pop).slice(0, 5);
+  const top = [...cat.entries].sort((a, b) => b.pop - a.pop).slice(0, 5);
   if (entry && !top.includes(entry)) top.push(entry);
   const maxPop = top[0].pop;
   $('rBars').innerHTML = top.map(e => {
-    const pct = e.pop / G.cat.total * 100, lbl = pct < 0.1 ? '<0.1%' : pct.toFixed(pct < 1 ? 1 : 0) + '%';
-    return `<div class="bar ${e === entry ? 'you' : ''}"><i style="width:${Math.max(3, e.pop / maxPop * 100)}%"></i><span><span>${e === entry ? '👉 ' : ''}${esc(e.name)}</span><span>${lbl}</span></span></div>`;
+    const pct = e.pop / cat.total * 100, lbl = pct < 0.1 ? '<0.1%' : pct.toFixed(pct < 1 ? 1 : 0) + '%';
+    return `<div class="bar ${e === entry ? 'you' : ''}"><i style="width:${Math.max(3, e.pop / maxPop * 100)}%"></i><span><span>${e === entry ? '👉 ' : ''}${esc(e.name)} ${tierOf(e.pop).e}</span><span>${lbl}</span></span></div>`;
   }).join('');
-  $('rRare').textContent = '🦅 Rarest answers on our list: ' + [...G.cat.entries].sort((a, b) => a.pop - b.pop).filter(e => e !== entry).slice(0, 3).map(e => e.name).join(', ');
+  $('rRare').textContent = '🏆 Rarest answers on our list: ' + [...cat.entries].sort((a, b) => a.pop - b.pop).filter(e => e !== entry).slice(0, 3).map(e => e.name).join(', ');
   const last = G.i >= G.n, out = G.mode === 'endless' && G.feathers <= 0;
-  $('nextBtn').textContent = last ? 'Land and see results 🏁' : out ? 'Continue ▲' : 'Climb ▲';
-  renderHud();
-  $('nextBtn').focus();
+  G.nextLbl = last ? 'See your scorecard 🏁' : out ? 'Continue ▶' : 'Next hole ▶';
+  $('nextBtn').textContent = G.nextLbl;
+  $('paused').textContent = '';
+  playShot(tier.k, () => {
+    $('rInfo').classList.remove('pending'); $('rMore').classList.remove('pending');
+    chirp(SFX[tier.k]); renderHud(); startAuto();
+  });
 }
+// After the ball stops, move on by itself in a few seconds. Tapping the card pauses; Enter or the button goes now.
+function startAuto() {
+  clearInterval(autoT);
+  let n = AUTO_SEC;
+  const lbl = () => { $('nextBtn').textContent = `${G.nextLbl}  ${n}`; };
+  lbl();
+  autoT = setInterval(() => { if (--n <= 0) { clearInterval(autoT); autoT = 0; nextPrompt(); } else lbl(); }, 1000);
+}
+function pauseAuto() {
+  if (!autoT) return;
+  clearInterval(autoT); autoT = 0;
+  $('nextBtn').textContent = G.nextLbl; $('paused').textContent = 'Paused. Tap the button when you\'re ready.';
+}
+function advance() { if (G && G.phase === 'reveal' && performance.now() - G.revealAt > 500) nextPrompt(); }
 
-function offerContinue() { $('contAlt').textContent = fmt(G.score) + ' ft'; $('contModal').classList.remove('hidden'); }
+function offerContinue() { renderHud(); $('contAlt').textContent = `${fmtPar(G.par)} through ${G.results.length} holes`; $('contModal').classList.remove('hidden'); }
 $('contAd').onclick = () => {
   $('contModal').classList.add('hidden');
-  Ads.rewarded('extra-feather', ok => { if (ok) { G.continued = true; G.feathers = 1; toast('+1 feather 🪶'); nextPrompt(); } else { G.continued = true; finish(); } });
+  Ads.rewarded('extra-ball', ok => { if (ok) { G.continued = true; G.feathers = 1; toast('Mulligan! +1 ball ⚪'); nextPrompt(); } else { G.continued = true; finish(); } });
 };
 $('contEnd').onclick = () => { $('contModal').classList.add('hidden'); G.continued = true; finish(); };
 
+function bestRound(skipDay) {
+  const ps = Object.entries(getDays()).filter(([d]) => +d !== skipDay).map(([, r]) => recPar(r));
+  return ps.length ? Math.min(...ps) : null;
+}
 function finish() {
-  G.phase = 'over';
-  const rec = { mode: G.mode, day: G.day, pack: G.pack ? G.pack.id : null, score: G.score, cats: G.results.map(r => r.ci), results: G.results.map(r => ({ p: r.p, e: r.e, name: r.name, t: r.tier.e, n: r.tier.n })) };
-  if (G.vs !== undefined) { rec.vs = G.vs; challenge = null; }
+  clearInterval(autoT); autoT = 0; G.phase = 'over';
+  const rec = { mode: G.mode, day: G.day, pack: G.pack ? G.pack.id : null, score: G.score, toPar: G.par, cats: G.results.map(r => r.ci), results: G.results.map(r => ({ p: r.p, e: r.e, name: r.name, t: r.tier.e, k: r.tier.k, n: r.tier.n })) };
+  if (G.vs !== undefined) { rec.vs = G.vs; if (G.vsPar !== undefined) rec.vsPar = G.vsPar; challenge = null; }
   const st = store.get('stats', { played: 0, streak: 0, maxStreak: 0, lastDay: 0, best: 0, bestEndless: 0 });
   if (G.mode === 'daily' || G.mode === 'archive') {
+    const prev = bestRound(G.day);
     const days = getDays(); days[G.day] = rec; store.set('days', days);
     if (G.mode === 'daily') { st.played++; st.streak = st.lastDay === G.day - 1 ? st.streak + 1 : 1; st.maxStreak = Math.max(st.maxStreak, st.streak); st.lastDay = G.day; }
-    rec.newBest = G.score > st.best; st.best = Math.max(st.best, G.score);
+    rec.newBest = prev === null || G.par < prev; st.best = Math.max(st.best, G.score);
   } else if (G.mode === 'endless') { rec.newBest = G.score > st.bestEndless; st.bestEndless = Math.max(st.bestEndless, G.score); }
   store.set('stats', st);
   showResults(rec);
@@ -672,34 +912,43 @@ function distSvg(sims, score, vs) {
   const top = Math.max(...sm), x = i => 10 + i / (B - 1) * (W - 20), y = v => H - 22 - v / top * (H - 34);
   let d = `M ${x(0)} ${H - 22}`; sm.forEach((v, i) => { d += ` L ${x(i).toFixed(1)} ${y(v).toFixed(1)}`; }); d += ` L ${x(B - 1)} ${H - 22} Z`;
   const yx = 10 + Math.min(1, score / max) * (W - 20);
-  const ticks = [0, 1000, 2000, 3000].map(t => `<text x="${10 + t / max * (W - 20)}" y="${H - 6}" font-size="10" fill="#5b7290" text-anchor="middle">${t}</text>`).join('');
+  const ticks = [0, 1000, 2000, 3000].map(t => `<text x="${10 + t / max * (W - 20)}" y="${H - 6}" font-size="10" fill="#587062" text-anchor="middle">${t}</text>`).join('');
   const fx = vs === undefined ? null : 10 + Math.min(1, vs / max) * (W - 20);
-  const friend = fx === null ? '' : `<line x1="${fx}" x2="${fx}" y1="30" y2="${H - 22}" stroke="#25b86a" stroke-width="2.5" stroke-dasharray="5 3"/><text x="${Math.min(W - 26, Math.max(26, fx))}" y="26" font-size="11" font-weight="700" fill="#17824a" text-anchor="middle">FRIEND</text>`;
-  return `<svg viewBox="0 0 ${W} ${H}" width="100%"><path d="${d}" fill="#cfe3f7" stroke="#2f8cff" stroke-width="2"/><line x1="10" x2="${W - 10}" y1="${H - 22}" y2="${H - 22}" stroke="#dcebfa"/>${ticks}${friend}<line x1="${yx}" x2="${yx}" y1="14" y2="${H - 22}" stroke="#ff7a3d" stroke-width="2.5"/><circle cx="${yx}" cy="14" r="4" fill="#ff7a3d"/><text x="${Math.min(W - 18, Math.max(18, yx))}" y="10" font-size="11" font-weight="700" fill="#ff7a3d" text-anchor="middle">YOU</text></svg>`;
+  const friend = fx === null ? '' : `<line x1="${fx}" x2="${fx}" y1="30" y2="${H - 22}" stroke="#1f5fa8" stroke-width="2.5" stroke-dasharray="5 3"/><text x="${Math.min(W - 26, Math.max(26, fx))}" y="26" font-size="11" font-weight="700" fill="#143f73" text-anchor="middle">FRIEND</text>`;
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%"><path d="${d}" fill="#cfe9d6" stroke="#2e9e5b" stroke-width="2"/><line x1="10" x2="${W - 10}" y1="${H - 22}" y2="${H - 22}" stroke="#d7eadd"/>${ticks}${friend}<line x1="${yx}" x2="${yx}" y1="14" y2="${H - 22}" stroke="#e5484d" stroke-width="2.5"/><circle cx="${yx}" cy="14" r="4" fill="#e5484d"/><text x="${Math.min(W - 18, Math.max(18, yx))}" y="10" font-size="11" font-weight="700" fill="#e5484d" text-anchor="middle">YOU</text></svg>`;
 }
-function logSvg(results) {
-  const rs = results.slice(-14), W = 340, H = 170, G0 = H - 18;
-  const lvl = { Common: 118, Solid: 88, Rare: 56, Legendary: 24, Missed: G0 - 10 };
-  const x = i => rs.length === 1 ? (W + 56) / 2 : 74 + i / (rs.length - 1) * (W - 90);
-  const lines = [['Legendary', 24], ['Rare', 56], ['Solid', 88], ['Common', 118]].map(([n, yy]) => `<line x1="56" x2="${W}" y1="${yy}" y2="${yy}" stroke="#e3eef9" stroke-dasharray="4 4"/><text x="0" y="${yy + 4}" font-size="11" fill="#7d93ab">${n}</text>`).join('');
-  const marks = rs.map((r, i) => {
-    const yy = lvl[r.n], col = { Common: '#e0b400', Solid: '#2f8cff', Rare: '#25b86a', Legendary: '#ff7a3d', Missed: '#c3ccd8' }[r.n];
-    return `${r.n !== 'Missed' ? `<line x1="${x(i)}" x2="${x(i)}" y1="${G0}" y2="${yy + 10}" stroke="${col}" stroke-width="2"/>` : ''}<text x="${x(i)}" y="${yy + 8}" font-size="20" text-anchor="middle">${r.t}</text><text x="${x(i)}" y="${H - 3}" font-size="10" fill="#5b7290" text-anchor="middle">${results.length - rs.length + i + 1}</text>`;
-  }).join('');
-  return `<svg viewBox="0 0 ${W} ${H}" width="100%">${lines}<line x1="0" x2="${W}" y1="${G0}" y2="${G0}" stroke="#9bd18b" stroke-width="3"/>${marks}</svg>`;
+// A real scorecard: circles for birdies and better, squares for bogeys and worse.
+function scorecard(results) {
+  const rs = results.slice(-18), first = results.length - rs.length, rows = [];
+  for (let i = 0; i < rs.length; i += 9) rows.push(rs.slice(i, i + 9));
+  return rows.map((row, ri) => {
+    const no = j => first + ri * 9 + j + 1, tot = row.reduce((s, r) => s + PAR + resTier(r).over, 0);
+    return `<table class="sc"><tr><th>Hole</th>${row.map((_, j) => `<th>${no(j)}</th>`).join('')}<th>Tot</th></tr>`
+      + `<tr><td>Par</td>${row.map(() => `<td>${PAR}</td>`).join('')}<td>${PAR * row.length}</td></tr>`
+      + `<tr><td>You</td>${row.map(r => { const t = resTier(r); return `<td><span class="s ${t.k}" title="${t.n}">${PAR + t.over}</span></td>`; }).join('')}<td><b>${tot}</b></td></tr></table>`;
+  }).join('') + `<div class="sclegend">${ALL_TIERS.slice().reverse().map(t => `<span><span class="s ${t.k}">${PAR + t.over}</span> ${t.n}</span>`).join('')}</div>`;
 }
 function recLabel(rec) {
   if (rec.mode === 'pack') { const p = PACKS.find(p => p.id === rec.pack); return p ? `${p.icon} ${p.name}` : 'Pack'; }
   return rec.mode === 'endless' ? '∞ Endless' : `#${rec.day} complete`;
 }
+const recEmoji = (rec, max = Infinity) => rec.results.slice(0, max).map(r => resTier(r).e).join('') + (rec.results.length > max ? '…' : '');
+// Friend comparison: fewer strokes wins; points break a tie. Older links carry points only.
+function vsResult(rec) {
+  const me = recPar(rec), fp = rec.vsPar;
+  if (fp !== undefined && fp !== me) return { win: me < fp, tie: false, by: `${strokes(Math.abs(fp - me))}`, friend: fmtPar(fp) };
+  const d = rec.score - rec.vs;
+  return { win: d > 0, tie: d === 0, by: `${fmt(Math.abs(d))} pts`, friend: fp !== undefined ? `${fmtPar(fp)} (${fmt(rec.vs)} pts)` : `${fmt(rec.vs)} pts`, onPts: fp !== undefined };
+}
 function shareText(rec, link) {
-  const emo = rec.results.map(r => r.t).join('');
+  const par = recPar(rec), holes = rec.results.length, band = bandOf(par);
   const url = challengeLink(rec);
-  const head = rec.mode === 'endless' ? 'Sky Bird ∞' : rec.mode === 'pack' ? `Sky Bird ${recLabel(rec)}` : `Sky Bird #${rec.day}`;
-  const body = rec.mode === 'endless' ? `${fmt(rec.score)} ft · ${rec.results.length} prompts` : `${fmt(rec.score)} ft · ${zoneOf(rec.score)}`;
-  const e = [...emo].length > 21 ? [...emo].slice(0, 20).join('') + '…' : emo;
-  const vs = rec.vs === undefined ? '' : rec.score > rec.vs ? `Beat your ${fmt(rec.vs)} ft 😎\n` : rec.score === rec.vs ? `Tied your ${fmt(rec.vs)} ft 🤝\n` : '';
-  return link ? `${head} 🐦\n${body}\n${e}\n${vs}Can you fly higher? ${url}` : `${head} 🐦\n${body}\n${e}\n${vs}${SHORT_URL}`;
+  const head = rec.mode === 'endless' ? 'Long Shot ∞' : rec.mode === 'pack' ? `Long Shot ${recLabel(rec)}` : `Long Shot #${rec.day}`;
+  const body = rec.mode === 'endless' ? `${fmtPar(par)} through ${holes} holes · ${fmt(rec.score)} pts` : `${fmtPar(par)} (${holes * PAR + par}) · ${band[1]} ${band[2]}`;
+  let vs = '';
+  if (rec.vs !== undefined) { const v = vsResult(rec); vs = v.tie ? `Tied your ${v.friend} 🤝\n` : v.win ? `Beat your ${v.friend} 😎\n` : ''; }
+  const e = recEmoji(rec, 18);
+  return link ? `${head} ⛳\n${body}\n${e}\n${vs}Can you go lower? ${url}` : `${head} ⛳\n${body}\n${e}\n${vs}${SHORT_URL}`;
 }
 const SHORT_URL = 'mazzaej.github.io/sky-bird';
 // Rich copy for desktop paste targets (email, docs, Slack): the link is a small hyperlink, not a long URL.
@@ -710,19 +959,22 @@ function shareHtml(rec) {
 let lastRec = null, cdTimer = 0;
 function showResults(rec) {
   lastRec = rec; show('results');
+  const par = recPar(rec), holes = rec.results.length, band = bandOf(par);
   $('resMode').textContent = recLabel(rec) + (rec.newBest ? ' · 🏆 best' : '');
-  $('resScore').innerHTML = fmt(rec.score) + (rec.mode === 'endless' ? ' <small>ft</small>' : ` <small>/ ${fmt(MAXPTS)} ft</small>`);
-  const band = bandOf(rec.score);
+  $('resScore').innerHTML = `${fmtPar(par)} <small>${parWords(par)}</small>`;
+  $('resScore').className = 'score' + (par < 0 ? ' under' : par > 0 ? ' over' : '');
   $('resZone').textContent = `${band[1]} ${band[2]} · ${band[3]}`;
+  $('resPts').textContent = `${holes * PAR + par} strokes on a par ${holes * PAR} · ${fmt(rec.score)} pts`;
   const vb = $('vsBox');
   vb.classList.toggle('hidden', rec.vs === undefined);
   if (rec.vs !== undefined) {
-    const diff = rec.score - rec.vs;
-    vb.className = 'vs' + (diff < 0 ? ' lost' : '');
-    vb.textContent = diff > 0 ? `🏆 You beat your friend's ${fmt(rec.vs)} ft by ${fmt(diff)} ft! Text them the news.`
-      : diff === 0 ? `🤝 Dead heat with your friend at ${fmt(rec.vs)} ft.`
-      : `🆚 Your friend flew ${fmt(rec.vs)} ft, ${fmt(-diff)} ft higher. Challenge someone else, or try Endless.`;
+    const v = vsResult(rec);
+    vb.className = 'vs' + (!v.win && !v.tie ? ' lost' : '');
+    vb.textContent = v.tie ? `🤝 Dead heat with your friend at ${v.friend}.`
+      : v.win ? `🏆 You beat your friend's ${v.friend} by ${v.by}${v.onPts ? ' (tied on strokes)' : ''}! Text them the news.`
+      : `🆚 Your friend shot ${v.friend}, ${v.by} better${v.onPts ? ' on points' : ''}. Challenge someone else, or try Endless.`;
   }
+  $('logSvg').innerHTML = scorecard(rec.results);
   const fixed = rec.mode !== 'endless' && rec.cats && rec.cats.length;
   $('distBox').classList.toggle('hidden', !fixed);
   if (fixed) {
@@ -730,17 +982,14 @@ function showResults(rec) {
     $('distSvg').innerHTML = distSvg(sims, rec.score, rec.vs);
     $('resPct').textContent = `Better than ~${pct}% of players on ${rec.mode === 'pack' ? 'this pack' : 'Daily #' + rec.day}`;
   }
-  $('logSvg').innerHTML = logSvg(rec.results);
-  $('resList').innerHTML = rec.results.map(r => `<div><span>${r.e} ${esc(r.p.replace(/^Name an? /, ''))}</span><span>${r.name ? esc(r.name) + ' ' + r.t : '☁️ —'}</span></div>`).join('');
-  const bands = rec.mode === 'endless' ? BANDS : BANDS.slice(0, 5);
-  $('guide').innerHTML = bands.map((b, i) => { const hi = (bands[i + 1] || [Infinity])[0] - 1; return `<div class="${b === band ? 'me' : ''}"><span style="font-size:20px">${b[1]}</span><b>${fmt(b[0])}${hi === Infinity ? '+' : '–' + fmt(hi)}</b><span>${b[2]}. ${b[3]}</span></div>`; }).join('');
-  $('keepBtn').textContent = rec.mode === 'endless' ? '↻ Fly again ∞' : '∞ Keep flying';
-  skyTarget = rec.score;
+  $('resList').innerHTML = rec.results.map(r => { const t = resTier(r); return `<div><span>${r.e} ${esc(r.p.replace(/^Name an? /, ''))}</span><span>${r.name ? esc(r.name) : '—'} ${t.e}</span></div>`; }).join('');
+  $('guide').innerHTML = BANDS.map((b, i) => `<div class="${b === band ? 'me' : ''}"><span style="font-size:20px">${b[1]}</span><b>${bandRange(i)}</b><span>${b[2]}. ${b[3]}</span></div>`).join('');
+  $('keepBtn').textContent = rec.mode === 'endless' ? '↻ New endless round' : '∞ Play Endless';
   clearInterval(cdTimer);
   const cd = () => {
     if (rec.mode !== 'daily') return;
     const now = new Date(), next = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1), s = Math.floor((next - now) / 1000);
-    $('countdown').textContent = `Next daily flight in ${String(s / 3600 | 0).padStart(2, '0')}:${String(s / 60 % 60 | 0).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+    $('countdown').textContent = `Next daily round in ${String(s / 3600 | 0).padStart(2, '0')}:${String(s / 60 % 60 | 0).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
   };
   $('countdown').textContent = ''; cd(); cdTimer = setInterval(cd, 1000);
   const soc = !!SOCIAL.url;
@@ -755,7 +1004,7 @@ function showArchive() {
   let html = '';
   for (let d = today; d >= 1; d--) {
     const rec = days[d], dt = dateOf(d).toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
-    html += `<button data-day="${d}"><span>#${d} <small>· ${dt}${d === today ? ' · today' : ''}</small></span><span>${rec ? fmt(rec.score) + ' ft ' + rec.results.map(r => r.t).join('') : '<small>Fly ▲</small>'}</span></button>`;
+    html += `<button data-day="${d}"><span>#${d} <small>· ${dt}${d === today ? ' · today' : ''}</small></span><span>${rec ? fmtPar(recPar(rec)) + ' ' + recEmoji(rec) : '<small>Play ⛳</small>'}</span></button>`;
   }
   $('archList').innerHTML = html;
   $('archList').querySelectorAll('button').forEach(b => b.onclick = () => startDaily(+b.dataset.day));
@@ -763,7 +1012,7 @@ function showArchive() {
 function packUnlocked(p) { return p.free || (store.get('unlocks', {})[p.id] === dayNum()); }
 function showPacks() {
   show('packs');
-  $('packList').innerHTML = PACKS.map(p => `<button data-id="${p.id}"><span class="pack"><span class="ico">${p.icon}</span><span>${p.name}<br><small>${p.idx.length} categories</small></span></span><span><small>${packUnlocked(p) ? 'Play ▲' : '📺 Unlock'}</small></span></button>`).join('');
+  $('packList').innerHTML = PACKS.map(p => `<button data-id="${p.id}"><span class="pack"><span class="ico">${p.icon}</span><span>${p.name}<br><small>${p.idx.length} categories</small></span></span><span><small>${packUnlocked(p) ? 'Play ⛳' : '📺 Unlock'}</small></span></button>`).join('');
   $('packList').querySelectorAll('button').forEach(b => b.onclick = () => {
     const p = PACKS.find(x => x.id === b.dataset.id);
     if (packUnlocked(p)) return startPack(p);
@@ -777,21 +1026,22 @@ function showHome() {
   const st = store.get('stats', { played: 0, streak: 0, maxStreak: 0, best: 0, bestEndless: 0, lastDay: 0 });
   $('chalCard').classList.toggle('hidden', !challenge);
   if (challenge) {
-    const c = challenge, where = c.mode === 'day' ? (c.day === day ? "today's flight" : `Flight #${c.day}`) : c.mode === 'pack' ? `the ${c.pack.icon} ${c.pack.name} pack` : 'Endless ∞';
-    $('chalText').innerHTML = `A friend flew <b>${fmt(c.score)} ft</b> on ${where}.<br>${c.mode === 'endless' ? 'Can you climb higher?' : 'Same prompts. Can you fly higher?'}`;
-    $('chalBtn').textContent = c.mode === 'day' && getDays()[c.day] ? '📊 Compare your flight' : '▲ Take the challenge';
+    const c = challenge, where = c.mode === 'day' ? (c.day === day ? "today's round" : `Round #${c.day}`) : c.mode === 'pack' ? `the ${c.pack.icon} ${c.pack.name} pack` : 'Endless ∞';
+    const what = c.par !== undefined ? `${fmtPar(c.par)} (${parWords(c.par)})` : `${fmt(c.score)} pts`;
+    $('chalText').innerHTML = `A friend shot <b>${what}</b> on ${where}.<br>${c.mode === 'endless' ? 'Can you go lower?' : 'Same holes. Can you go lower?'}`;
+    $('chalBtn').textContent = c.mode === 'day' && getDays()[c.day] ? '📊 Compare your round' : '⛳ Take the challenge';
   }
   $('doneBox').classList.toggle('hidden', !rec);
-  if (rec) $('doneBox').innerHTML = `Today you flew <b>${fmt(rec.score)} ft</b> ${rec.results.map(r => r.t).join('')}`;
-  $('dailyBtn').textContent = rec ? `📊 See today's results` : `☀️ Today's flight · #${day}`;
-  const streak = st.lastDay >= day - 1 ? st.streak : 0;
-  $('statsBox').innerHTML = `<div><b>${st.played}</b><small>Flights</small></div><div><b>${streak}🔥</b><small>Streak</small></div><div><b>${fmt(st.best)}</b><small>Best daily</small></div><div><b>${fmt(st.bestEndless)}</b><small>Best ∞</small></div>`;
-  skyTarget = 0;
+  if (rec) $('doneBox').innerHTML = `Today you shot <b>${fmtPar(recPar(rec))}</b> ${recEmoji(rec)}`;
+  $('dailyBtn').textContent = rec ? `📊 See today's scorecard` : `⛳ Today's round · #${day}`;
+  const streak = st.lastDay >= day - 1 ? st.streak : 0, best = bestRound();
+  $('statsBox').innerHTML = `<div><b>${st.played}</b><small>Rounds</small></div><div><b>${streak}🔥</b><small>Streak</small></div><div><b>${best === null ? '—' : fmtPar(best)}</b><small>Best round</small></div><div><b>${fmt(st.bestEndless)}</b><small>Best ∞ pts</small></div>`;
 }
 
 // ---------- wiring ----------
-$('form').addEventListener('submit', e => { e.preventDefault(); submitGuess($('guess').value); });
+$('form').addEventListener('submit', e => { e.preventDefault(); if (G && G.phase === 'reveal') return advance(); submitGuess($('guess').value); });
 $('nextBtn').onclick = () => nextPrompt();
+$('reveal').addEventListener('pointerdown', e => { if (!e.target.closest('#nextBtn')) pauseAuto(); });
 $('dailyBtn').onclick = () => startDaily();
 $('endlessBtn').onclick = startEndless;
 $('keepBtn').onclick = startEndless;
@@ -804,8 +1054,8 @@ async function copyResult(rec) {
     if (window.ClipboardItem && navigator.clipboard.write) {
       await navigator.clipboard.write([new ClipboardItem({ 'text/plain': new Blob([text], { type: 'text/plain' }), 'text/html': new Blob([shareHtml(rec)], { type: 'text/html' }) })]);
     } else await navigator.clipboard.writeText(text);
-    toast('Result copied! Paste it anywhere 🐦');
-  } catch (e) { try { await navigator.clipboard.writeText(text); toast('Result copied! Paste it anywhere 🐦'); } catch (e2) { toast('Could not copy'); } }
+    toast('Result copied! Paste it anywhere ⛳');
+  } catch (e) { try { await navigator.clipboard.writeText(text); toast('Result copied! Paste it anywhere ⛳'); } catch (e2) { toast('Could not copy'); } }
 }
 const isPhone = () => /iPhone|iPad|iPod|Android/.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Macintosh/.test(navigator.userAgent));
 function smsHref(text) { const apple = /iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent); return 'sms:' + (apple ? '&' : '?') + 'body=' + encodeURIComponent(text); }
@@ -818,7 +1068,7 @@ $('shareBtn').onclick = async () => {
   else copyResult(lastRec);
 };
 addEventListener('keydown', e => {
-  if (e.key === 'Enter' && G && G.phase === 'reveal' && document.activeElement !== $('guess')) { e.preventDefault(); nextPrompt(); }
+  if (e.key === 'Enter' && G && G.phase === 'reveal' && document.activeElement !== $('guess')) { e.preventDefault(); advance(); }
 });
 showHome();
 </script>

@@ -1,11 +1,11 @@
 {
-  "name": "Sky Bird",
-  "short_name": "Sky Bird",
-  "description": "Name the rarest answer. Fly the highest.",
+  "name": "Long Shot",
+  "short_name": "Long Shot",
+  "description": "Daily trivia golf. Rare answers go low.",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#7cc6ff",
-  "theme_color": "#4fb3ff",
+  "background_color": "#6cc063",
+  "theme_color": "#2e9e5b",
   "icons": [
     { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
     { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" }
